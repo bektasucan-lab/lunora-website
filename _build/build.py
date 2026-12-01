@@ -8,7 +8,7 @@ from home_text import T as HT, REVIEWS, FAQ as NEW_FAQ
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(ROOT, '_build')
 LIVE = json.load(open(os.path.join(B, 'content', 'live.json')))
-V = '8'  # css/js cache version
+V = '9'  # css/js cache version
 SITE = 'https://mylunora.app'
 APPLE = 'https://apps.apple.com/app/apple-store/id6758765933?pt=128518745&amp;ct=%s&amp;mt=8'
 PLAY = 'https://play.google.com/store/apps/details?id=com.studiolunora.lunora&amp;referrer=utm_source%%3Dmylunora.app%%26utm_medium%%3Dweb%%26utm_campaign%%3D%s'
@@ -137,7 +137,7 @@ def footer(l):
     u = UI[l]; f = FEAT_PATHS
     g = lambda k: f[k].get(l, f[k]['en'])
     tc_link = ('<a href="%s">%s</a>' % (TASBIH[l], esc(TC[l]['crumb']))) if l in TASBIH else ''
-    return ('<footer class="foot"><div class="wrap foot-grid">'
+    return (('<footer class="foot"><div class="wrap foot-grid">'
             '<div class="foot-about"><a class="brand" href="%s"><img src="/img/v1/app-icon.webp" alt="" width="32" height="32"><span>Lunora</span></a><p>%s</p></div>'
             '<div><h4>%s</h4><a href="%s#features">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a>' + tc_link + '<a href="%s">%s</a></div>'
             '<div><h4>%s</h4><a href="/support.html">%s</a><a href="/privacy.html">%s</a><a href="/terms.html">%s</a></div>'
@@ -145,7 +145,9 @@ def footer(l):
             '</div></footer>') % (
         HOME[l], esc(u['about']),
         esc(u['app']), HOME[l], esc(u['nav'][0]), g('period'), esc(u['nav'][1]), g('protect'), esc(u['nav'][2]), g('quran'), esc(u['quran']), g('dhikr'), esc(u['dhikr']), BLOG_PATHS.get(l, '/blog.html'), esc(u['nav'][3]),
-        esc(u['help']), esc(u['nav'][4]), esc(u['priv']), esc(u['terms']), esc(u['follow']), ic('instagram-logo'))
+        esc(u['help']), esc(u['nav'][4]), esc(u['priv']), esc(u['terms']), esc(u['follow']), ic('instagram-logo'))).replace(
+        '<a href="/terms.html">%s</a></div>' % esc(u['terms']),
+        '<a href="/terms.html">%s</a>%s</div>' % (esc(u['terms']), '<a href="/press.html">Press kit</a>' if l == 'en' else ''), 1)
 
 def page(l, headhtml, body, active, alternates):
     return '%s\n<body>\n%s\n<main id="main">\n%s\n</main>\n%s\n</body>\n</html>\n' % (headhtml, nav(l, active, alternates), body, footer(l))
@@ -589,6 +591,98 @@ def simple_page(k):
     hh = head(l, d['head']['title'], d['head']['tags'], d['head']['jsonld'])
     return write('/%s.html' % k, page(l, hh, hero + body, 'support' if k == 'support' else '', {'en': '/%s.html' % k}))
 
+# ---------------------------------------------------------------- press kit (1 Dec)
+# Hand-written facts. Keep in step with RATING, the store listings and privacy.html.
+PRESS_SHOTS = [(1, 'quran-duas-prayer-times', 'Quran, duas and prayer times'), (5, 'period-mode', 'Period Mode'),
+               (3, 'protect-my-prayer', 'Protect My Prayer'), (7, 'dhikr', 'Tasbih and dhikr'), (2, 'widgets', 'Home-screen widgets'),
+               (4, 'learn', 'Learn the Quran and duas'), (9, 'quran-course', 'Quran Course'), (6, 'verse-for-how-you-feel', 'A verse for how you feel'),
+               (8, 'library', 'Library: stories and recitation'), (10, 'just-you-and-your-lord', 'Just you and your Lord')]
+PRESS_COPY = [
+    ('One line', 'Lunora is a prayer and Quran app for Muslim women, with a Period Mode that keeps her connected to worship on her period days.'),
+    ('About 50 words', 'Lunora is a prayer and Quran app made for Muslim women. It brings prayer times, the Quran, duas and dhikr together, with home-screen widgets. Its Period Mode shows the worship that stays open during menstruation, with the views of the four madhhabs, and keeps cycle records on the phone. No ads, no account. iPhone and Android, 9 languages.'),
+    ('About 150 words', "Most worship apps go quiet when a woman is on her period, and she can feel cut off for a week every month. Lunora is built around that gap. Period Mode quietens prayer reminders on period days, shows the worship that remains open (dhikr, dua, listening to the Quran), sets out the Hanafi, Shafi'i, Maliki and Hanbali views side by side with their sources, includes a ghusl guide and counts qada fasts. Around it sit the daily essentials: local prayer times, the full Quran on mushaf pages, duas in 16 categories, a tasbih counter and more than 10 home-screen widgets. Protect My Prayer pauses the apps you choose until you mark your prayer. Cycle records stay on the device, and there are no ads and no account. Lunora runs on iPhone and Android in nine languages. The full app comes with Lunora+, which starts with a 7-day free trial."),
+]
+PRESS_FACTS = [
+    ('moon-stars', 'What it is', 'A prayer and Quran app for Muslim women: prayer times, the Quran, duas, dhikr and Period Mode in one place.'),
+    ('user-circle', 'Who makes it', 'Bektas, a solo developer, under the name Studio Lunora.'),
+    ('device-mobile', 'Where', 'iPhone (App Store) and Android (Google Play).'),
+    ('translate', 'Languages', 'English, Arabic, Turkish, French, German, Indonesian, Malay, Urdu and Bengali.'),
+    ('gift', 'Price', 'Free to download. The full app comes with Lunora+, a subscription that starts with a 7-day free trial.'),
+    ('prohibit', 'No ads, no account', 'Lunora shows no ads and does not sell data. Nobody needs to sign up.'),
+    ('lock-simple', 'Privacy', 'Period, mood, symptom and journal records stay on the phone and are not uploaded to Lunora.'),
+    ('star-fill', 'Ratings', '4.7 from 650+ reviews on the App Store and Google Play.'),
+]
+PRESS_NOTES = [
+    'The name is <b>Lunora</b>, one word. The developer account is Studio Lunora.',
+    'On religious questions Lunora sets out the views of the four Sunni schools with their hadith and Quran sources. It does not give rulings, and it points readers to scholars they trust.',
+    'You can use the screenshots and icon in articles, reviews and videos about Lunora. Please don&#8217;t crop the icon into another shape or recolour it.',
+    'Journalists, bloggers and reviewers can ask for free Lunora+ access. There is no obligation to write anything; if you do, please mention that you had free access.',
+    'A link to <a href="https://mylunora.app">mylunora.app</a> or to the store pages helps readers find the right app, because several apps have similar names.',
+]
+APPLE_URL = 'https://apps.apple.com/us/app/lunora-muslim-women/id6758765933'
+PLAY_URL = 'https://play.google.com/store/apps/details?id=com.studiolunora.lunora'
+
+def press_page():
+    l = 'en'
+    title = 'Press kit | Lunora'
+    desc = 'Facts, descriptions, screenshots and the app icon for writing about Lunora, the prayer and Quran app for Muslim women. Free to use.'
+    url = SITE + '/press.html'
+    tags = ['<meta name="description" content="%s">' % att(desc), '<link rel="canonical" href="%s">' % url,
+            '<link rel="alternate" hreflang="en" href="%s">' % url, '<link rel="alternate" hreflang="x-default" href="%s">' % url,
+            '<meta property="og:title" content="Lunora press kit">', '<meta property="og:description" content="%s">' % att(desc),
+            '<meta property="og:url" content="%s">' % url, '<meta property="og:image" content="/press/lunora-05-period-mode.jpg">',
+            '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Lunora">', '<meta property="og:locale" content="en_US">',
+            '<meta name="twitter:card" content="summary_large_image">']
+    j = json.dumps({'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebPage', '@id': url, 'url': url, 'name': 'Lunora press kit', 'description': desc, 'inLanguage': 'en',
+         'about': {'@id': SITE + '/#app'}},
+        {'@type': 'MobileApplication', '@id': SITE + '/#app', 'name': 'Lunora', 'operatingSystem': 'iOS, Android',
+         'applicationCategory': 'LifestyleApplication', 'description': PRESS_COPY[1][1],
+         'image': SITE + '/press/lunora-icon-square-1024.png', 'sameAs': [APPLE_URL, PLAY_URL],
+         'publisher': {'@type': 'Organization', 'name': 'Studio Lunora', 'url': SITE}}]},
+        ensure_ascii=False)
+    fan = ''.join('<img class="pk-fan-%d" src="/img/v1/press/s%02d.webp" alt="" width="480" height="1040" loading="eager">' % (k, n)
+                  for k, n in enumerate([3, 1, 5]))
+    hero = ('<section class="phero pk-hero"><img class="bg" src="%s" alt="" style="--pos:50%% 60%%"><div class="phero-wash"></div>'
+            '<div class="wrap phero-grid"><div class="phero-txt"><span class="pill green">Press kit</span>'
+            '<h1>Writing about Lunora?</h1>'
+            '<p class="lead">Everything you need is on this page: the facts, three ready descriptions, ten screenshots and the app icon. Use them freely in articles, reviews and videos about Lunora.</p>'
+            '<div class="pk-actions"><a class="store" href="/press/lunora-press-kit.zip" download>%s<span><small>ZIP, 5 MB</small><b>Download everything</b></span></a>'
+            '<a class="store light" href="mailto:support@mylunora.app?subject=Lunora%%20press">%s<span><small>Bektas, the developer</small><b>Email</b></span></a></div>'
+            '</div><div class="phero-vis pk-fan" aria-hidden="true">%s</div></div></section>') % (
+        img('guven-bg'), ic('download-simple'), ic('envelope-simple'), fan)
+    facts = ''.join('<div class="fact">%s<h3>%s</h3><p>%s</p></div>' % (ic(i), esc(h), esc(p)) for i, h, p in PRESS_FACTS)
+    facts_sec = ('<section class="sec pk-facts"><div class="wrap"><div class="head"><h2>Lunora at a glance</h2>'
+                 '<p>Checked against the store listings and our privacy policy on 1 December 2026.</p></div>'
+                 '<div class="facts">%s</div></div></section>') % facts
+    copies = ''.join(('<article class="pk-copy"><div class="pk-copy-top"><h3>%s</h3><button type="button" class="pk-btn" data-copy="pk-c%d">%s<span>Copy</span></button></div>'
+                      '<p id="pk-c%d">%s</p></article>') % (esc(h), k, ic('copy'), k, esc(t)) for k, (h, t) in enumerate(PRESS_COPY))
+    copy_sec = ('<section class="sec pk-copies" style="padding-top:0"><div class="wrap"><div class="head"><h2>Descriptions you can paste</h2>'
+                '<p>Three lengths, all accurate as of today. Edit them as you like.</p></div><div class="pk-copy-list">%s</div></div></section>') % copies
+    shots = ''.join(('<li><a href="/press/lunora-%02d-%s.jpg" download><img src="/img/v1/press/s%02d.webp" alt="%s screen" width="480" height="1040" loading="lazy">'
+                     '<span>%s<small>%s JPG, 1290 &#215; 2796</small></span></a></li>') % (n, f, n, att(c), esc(c), ic('download-simple'))
+                    for n, f, c in PRESS_SHOTS)
+    shots_sec = ('<section class="sec pk-shots"><div class="wrap"><div class="head"><h2>Screenshots</h2>'
+                 '<p>The English App Store set. Select a screenshot to download it at full size.</p></div><ul class="pk-grid">%s</ul></div></section>') % shots
+    icons_sec = ('<section class="sec pk-icons" style="padding-top:0"><div class="wrap"><div class="head"><h2>App icon</h2>'
+                 '<p>A crescent on Lunora green. PNG, 1024 &#215; 1024.</p></div><div class="pk-icon-row">'
+                 '<a class="pk-icon" href="/press/lunora-icon-rounded-1024.png" download><img src="/img/v1/press/icon-rounded.webp" alt="Lunora app icon with rounded corners" width="160" height="160"><span>Rounded, transparent corners%s</span></a>'
+                 '<a class="pk-icon dark" href="/press/lunora-icon-square-1024.png" download><img src="/img/v1/press/icon-square.webp" alt="Lunora app icon, square" width="160" height="160"><span>Square, for your own mask%s</span></a>'
+                 '</div></div></section>') % (ic('download-simple'), ic('download-simple'))
+    notes_sec = ('<section class="sec" style="padding-top:0"><div class="wrap prose-narrow"><div class="head"><h2>Good to know</h2></div>'
+                 '<ul class="pk-notes">%s</ul></div></section>') % ''.join('<li>%s</li>' % n for n in PRESS_NOTES)
+    cta = ('<section class="sec" style="padding-top:0"><div class="wrap"><div class="cta"><h2>Questions, or want to try Lunora+?</h2>'
+           '<p>Write to support@mylunora.app. It goes straight to Bektas, who builds Lunora.</p>'
+           '<a class="store light" href="mailto:support@mylunora.app?subject=Lunora%%20press">%s<span><small>support@mylunora.app</small><b>Email Bektas</b></span></a>'
+           '<p class="pk-stores"><a href="%s" rel="noopener">Lunora on the App Store</a> &#183; <a href="%s" rel="noopener">Lunora on Google Play</a></p>'
+           '</div></div></section>') % (ic('envelope-simple'), APPLE_URL, PLAY_URL)
+    script = ('<script>document.querySelectorAll(".pk-btn").forEach(function(b){b.addEventListener("click",function(){'
+              'var t=document.getElementById(b.dataset.copy).innerText,s=b.querySelector("span");'
+              'function done(){s.textContent="Copied";setTimeout(function(){s.textContent="Copy"},1800)}'
+              'if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}});});</script>')
+    hh = head(l, title, tags, [j], preload='/img/v1/press/s01.webp')
+    return write('/press.html', page(l, hh, hero + facts_sec + copy_sec + shots_sec + icons_sec + notes_sec + cta + script, '', {'en': '/press.html'}))
+
 # ---------------------------------------------------------------- tasbih counter (28 Nov)
 # Steps: (arabic, transliteration, meaning, count). count 0 = no target (free count).
 _SUB, _HAM, _AKB = 'سُبْحَانَ اللّٰهِ', 'الْحَمْدُ لِلّٰهِ', 'اللّٰهُ أَكْبَرُ'
@@ -990,7 +1084,7 @@ def sitemap(today):
     for s in POST_META:
         alts = ART_ALTS.get(s, {'en': '/%s.html' % s})
         for l in alts: add(alts[l], alts)
-    for extra in ['/support.html', '/privacy.html', '/terms.html']: add(extra, {'en': extra})
+    for extra in ['/support.html', '/privacy.html', '/terms.html', '/press.html']: add(extra, {'en': extra})
     s = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n%s</urlset>\n' % ''.join(urls)
     return write('/sitemap.xml', s)
 
@@ -1004,6 +1098,7 @@ if __name__ == '__main__':
     out += [tasbih_page(l) for l in TASBIH]
     # privacy.html is kept by hand since 26 Nov (2.0.9 policy); live.json holds the old text.
     out += [simple_page(k) for k in ['support', 'terms']]
+    out.append(press_page())
     out += [retired_page(s, r['to']) for s, r in LIVE.get('retired', {}).items()]
     out.append(sitemap(datetime.date.today().isoformat()))
     out.append(llms_txt())
