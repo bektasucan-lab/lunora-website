@@ -8,7 +8,7 @@ from home_text import T as HT, REVIEWS, FAQ as NEW_FAQ
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(ROOT, '_build')
 LIVE = json.load(open(os.path.join(B, 'content', 'live.json')))
-V = '9'  # css/js cache version
+V = '10'  # css/js cache version
 SITE = 'https://mylunora.app'
 APPLE = 'https://apps.apple.com/app/apple-store/id6758765933?pt=128518745&amp;ct=%s&amp;mt=8'
 PLAY = 'https://play.google.com/store/apps/details?id=com.studiolunora.lunora&amp;referrer=utm_source%%3Dmylunora.app%%26utm_medium%%3Dweb%%26utm_campaign%%3D%s'
@@ -147,7 +147,7 @@ def footer(l):
         esc(u['app']), HOME[l], esc(u['nav'][0]), g('period'), esc(u['nav'][1]), g('protect'), esc(u['nav'][2]), g('quran'), esc(u['quran']), g('dhikr'), esc(u['dhikr']), BLOG_PATHS.get(l, '/blog.html'), esc(u['nav'][3]),
         esc(u['help']), esc(u['nav'][4]), esc(u['priv']), esc(u['terms']), esc(u['follow']), ic('instagram-logo'))).replace(
         '<a href="/terms.html">%s</a></div>' % esc(u['terms']),
-        '<a href="/terms.html">%s</a>%s</div>' % (esc(u['terms']), '<a href="/press.html">Press kit</a>' if l == 'en' else ''), 1)
+        '<a href="/terms.html">%s</a>%s</div>' % (esc(u['terms']), '<a href="/press.html">Press kit</a><a href="/ai.html">For AI assistants</a>' if l == 'en' else ''), 1)
 
 def page(l, headhtml, body, active, alternates):
     return '%s\n<body>\n%s\n<main id="main">\n%s\n</main>\n%s\n</body>\n</html>\n' % (headhtml, nav(l, active, alternates), body, footer(l))
@@ -1046,9 +1046,10 @@ def llms_txt():
          '- Languages (app and site): ' + ', '.join('%s (%s)' % (LNAME[l], l) for l in LANGS),
          '- Rating: ' + RATING['en'],
          '- Religious content presents scholarly views with sources; the app and site do not issue rulings.',
-         '- Free web tool: an online tasbih (dhikr) counter, in every language below.', '']
+         '- Free web tools: an online tasbih (dhikr) counter, in every language below, and a Ramadan 2027 dates page with a planner for making up missed fasts.',
+         '- Facts for AI assistants (kept up to date): %s%s' % (SITE, AI_PATH), '']
     L += ['## Main pages (English)', '']
-    for path in ['/', FEAT_PATHS['period']['en'], FEAT_PATHS['protect']['en'], FEAT_PATHS['quran']['en'], FEAT_PATHS['dhikr']['en'], TASBIH['en'], '/blog.html', '/support.html', '/privacy.html']:
+    for path in ['/', AI_PATH, FEAT_PATHS['period']['en'], FEAT_PATHS['protect']['en'], FEAT_PATHS['quran']['en'], FEAT_PATHS['dhikr']['en'], TASBIH['en'], RM_PATH, '/blog.html', '/support.html', '/privacy.html']:
         L.append('- [%s](%s%s)' % (page_title(path), SITE, path))
     L += ['', '## Guides (English)', '']
     for s in POST_META:
@@ -1084,9 +1085,252 @@ def sitemap(today):
     for s in POST_META:
         alts = ART_ALTS.get(s, {'en': '/%s.html' % s})
         for l in alts: add(alts[l], alts)
-    for extra in ['/support.html', '/privacy.html', '/terms.html', '/press.html']: add(extra, {'en': extra})
+    for extra in ['/support.html', '/privacy.html', '/terms.html', '/press.html', RM_PATH, AI_PATH]: add(extra, {'en': extra})
     s = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n%s</urlset>\n' % ''.join(urls)
     return write('/sitemap.xml', s)
+
+# ---------------------------------------------------------------- Ramadan 2027 + planner (4 Dec)
+# OpenSEO, US, 4 Dec 2026: "ramadan 2027" 60,500 searches a month (KD 4), "when is ramadan 2027"
+# 14,800 (KD 8), "ramadan 2027 start date" 880, "can you fast on your period" 480, "ramadan
+# calendar 2027" 260. The page-one results only give dates; this one adds a women's angle and a
+# working tool (Pillars-style unique page). Dates: Umm al-Qura, 1 Ramadan 1448 = 8 Feb 2027.
+import datetime as _dt
+RM_START = _dt.date(2027, 2, 8)            # 1 Ramadan 1448 (expected)
+RM_PLAN_END = _dt.date(2027, 2, 6)         # planner stops two days before the first fast
+RM_UPDATED = '4 December 2026'
+RM_PATH = '/ramadan-2027.html'
+AI_PATH = '/ai.html'
+
+def _d(x, fmt='%A %-d %B'): return x.strftime(fmt)
+
+RM_FAQ = [
+    ('When does Ramadan 2027 start?', 'Ramadan 2027 is expected to begin on Monday 8 February 2027, so the first taraweeh is on the evening of Sunday 7 February. Communities that wait for a local moon sighting may begin a day later, so check with your mosque.'),
+    ('When is Eid al-Fitr 2027?', 'Eid al-Fitr is expected on Tuesday 9 March 2027. If Ramadan completes 30 days, Eid falls on Wednesday 10 March.'),
+    ('How many days until Ramadan 2027?', 'The countdown at the top of this page updates every day from your device&#8217;s date.'),
+    ('Can you fast on your period?', 'No. A woman does not fast while she is menstruating or bleeding after childbirth, and a fast doesn&#8217;t count if bleeding starts before sunset. Each missed day is made up later. Aisha said, &#8220;We were ordered to make up the fasts, and we were not ordered to make up the prayers&#8221; (Sahih Muslim 335).'),
+    ('Do I have to make up my fasts before the next Ramadan?', 'The time for making up runs until the next Ramadan; Aisha made up hers in Sha&#8217;ban, the month before it (Sahih al-Bukhari 1950). If the fasts are delayed past the next Ramadan without an excuse, the Maliki, Shafi&#8217;i and Hanbali schools add fidya, feeding one person in need for each day, on top of the make-up fast. The Hanafi school asks only for the make-up fast.'),
+    ('What if I don&#8217;t know how many fasts I owe?', 'Scholars generally advise making your best estimate and, when unsure, choosing the higher number so the debt is fully paid. The planner&#8217;s estimate (Ramadans with missed days times the usual number of days) gives you a starting point.'),
+    ('Can I pay fidya instead of making up the fasts?', 'Fidya takes the place of fasting only for someone who cannot fast now and won&#8217;t be able to later, such as the very old or the chronically ill. A period is temporary, so those days are made up by fasting.'),
+]
+
+RM_JS = r"""<script>
+(function(){
+var START=new Date(2027,1,8),END=new Date(2027,1,6),DAY=864e5;
+function mid(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function add(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+var today=mid(new Date()),left=Math.round((START-today)/DAY),n=document.getElementById('rm-days'),w=document.getElementById('rm-days-w');
+if(n){if(left>0){n.textContent=left;w.textContent=left==1?'day':'days'}else{n.textContent='0';w.textContent='days';var c=document.getElementById('rm-count-l');if(c)c.textContent=left>-30?'Ramadan has begun':'Ramadan 2027 has passed'}}
+var root=document.getElementById('qp');if(!root)return;
+var q=function(s){return root.querySelector(s)},owe=q('#qp-owe'),pace='mt',out=q('.qp-out'),K='lunora.qp';
+var fmt=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'}),fmtL=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),fmtM=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric'});
+function num(el,lo,hi,def){var v=parseInt(el.value,10);if(isNaN(v))v=def;return Math.max(lo,Math.min(hi,v))}
+function load(){try{var s=JSON.parse(localStorage.getItem(K)||'{}');if(s.owe)owe.value=s.owe;if(s.pace)pace=s.pace;if(s.last)q('#qp-last').value=s.last;if(s.len)q('#qp-len').value=s.len;if(s.cyc)q('#qp-cyc').value=s.cyc;if(s.skip){q('#qp-skip').checked=true;q('.qp-period').hidden=false}}catch(e){}}
+function save(){try{localStorage.setItem(K,JSON.stringify({owe:owe.value,pace:pace,last:q('#qp-last').value,len:q('#qp-len').value,cyc:q('#qp-cyc').value,skip:q('#qp-skip').checked}))}catch(e){}}
+function periodDays(){var set={};if(!q('#qp-skip').checked)return set;var v=q('#qp-last').value;if(!v)return set;var p=v.split('-'),s=new Date(+p[0],+p[1]-1,+p[2]),len=num(q('#qp-len'),1,15,6),cyc=num(q('#qp-cyc'),15,60,28);
+for(var k=0;k<40;k++){var b=add(s,k*cyc);if(b>END)break;for(var i=0;i<len;i++){set[add(b,i).getTime()]=1}}return set}
+function plan(){var need=num(owe,0,400,7),skip=periodDays(),d=add(today,1),list=[],i=0;
+while(d<=END&&list.length<need){var wd=d.getDay(),ok=pace=='all'||(pace=='mt'&&(wd==1||wd==4))||(pace=='we'&&(wd==0||wd==6))||(pace=='alt'&&i%2==0);
+if(pace=='alt'&&skip[d.getTime()]){d=add(d,1);continue}
+if(ok&&!skip[d.getTime()])list.push(new Date(d));i++;d=add(d,1)}
+return{need:need,list:list}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(){save();var r=plan(),h='';
+if(!r.need){out.innerHTML='<p class="qp-head">Nothing to make up. May Allah accept your fasts.</p>';return}
+if(r.list.length>=r.need){var last=r.list[r.list.length-1],gap=Math.round((START-last)/DAY);
+h+='<p class="qp-kicker">Your plan</p><p class="qp-head">You can finish by '+esc(fmtL.format(last))+'</p><p class="qp-sub">'+r.need+' fast'+(r.need>1?'s':'')+', with '+gap+' day'+(gap>1?'s':'')+' to spare before Ramadan.</p>'}
+else{h+='<p class="qp-kicker warn">Not enough days at this pace</p><p class="qp-head">'+r.list.length+' of '+r.need+' fasts fit before Ramadan</p><p class="qp-sub">Try a faster pace above. Fasts you can&#8217;t fit can still be made up after Eid.</p>'}
+var by={};r.list.forEach(function(d){var m=fmtM.format(d);(by[m]=by[m]||[]).push(d)});
+h+='<div class="qp-months">';for(var m in by){h+='<div><h4>'+esc(m)+' <small>'+by[m].length+'</small></h4><ul>'+by[m].map(function(d){return'<li>'+esc(fmt.format(d))+'</li>'}).join('')+'</ul></div>'}h+='</div>';
+if(r.list.length)h+='<div class="qp-acts"><button type="button" class="qp-btn" data-a="ics">Add to my calendar</button><button type="button" class="qp-btn light" data-a="copy">Copy the dates</button></div>';
+out.innerHTML=h;out.dataset.dates=r.list.map(function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}).join(',')}
+function ics(){var ds=(out.dataset.dates||'').split(',').filter(Boolean),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lunora//Qada planner//EN','CALSCALE:GREGORIAN'];
+ds.forEach(function(s,i){var a=s.replace(/-/g,''),p=s.split('-'),n=new Date(+p[0],+p[1]-1,+p[2]+1),b=n.getFullYear()+('0'+(n.getMonth()+1)).slice(-2)+('0'+n.getDate()).slice(-2);
+L.push('BEGIN:VEVENT','UID:qada-'+a+'-'+i+'@mylunora.app','DTSTAMP:'+a+'T000000Z','DTSTART;VALUE=DATE:'+a,'DTEND;VALUE=DATE:'+b,'SUMMARY:Qada fast ('+(i+1)+' of '+ds.length+')','DESCRIPTION:Make-up fast. Planned with mylunora.app/ramadan-2027','END:VEVENT')});
+L.push('END:VCALENDAR');var u=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='qada-fasts-before-ramadan-2027.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
+out.addEventListener('click',function(e){var b=e.target.closest('.qp-btn');if(!b)return;if(b.dataset.a=='ics')ics();else{var t=[].map.call(out.querySelectorAll('li'),function(x){return x.textContent}).join('\n');if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy the dates'},1800)})}});
+root.querySelectorAll('.qp-step').forEach(function(b){b.addEventListener('click',function(){owe.value=num(owe,0,400,7)+(+b.dataset.d);if(+owe.value<0)owe.value=0;draw()})});
+root.querySelectorAll('.qp-pace button').forEach(function(b){b.addEventListener('click',function(){pace=b.dataset.p;root.querySelectorAll('.qp-pace button').forEach(function(x){x.setAttribute('aria-pressed',x==b?'true':'false')});draw()})});
+q('#qp-est-go').addEventListener('click',function(){owe.value=num(q('#qp-r'),0,60,1)*num(q('#qp-pd'),0,15,6);q('#qp-est').open=false;draw();owe.focus()});
+q('#qp-skip').addEventListener('change',function(){q('.qp-period').hidden=!this.checked;draw()});
+['#qp-owe','#qp-last','#qp-len','#qp-cyc'].forEach(function(s){q(s).addEventListener('input',draw)});
+load();root.querySelectorAll('.qp-pace button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.p==pace?'true':'false')});draw()})();
+</script>"""
+
+def ramadan_page():
+    l = 'en'; u = UI[l]; canon = SITE + RM_PATH
+    title = 'Ramadan 2027: Dates, Calendar & Missed Fasts Planner | Lunora'
+    desc = 'Ramadan 2027 is expected to begin on Monday 8 February, with Eid al-Fitr on 9 March. Key dates, the full calendar and a free planner for making up missed fasts.'
+    apple = [APPLE % ('web-ramadan27-en-%d' % i) for i in (1, 2)]
+    play = [PLAY % ('ramadan27_en_%d' % i) for i in (1, 2)]
+    tags = ['<meta name="description" content="%s">' % att(desc), '<link rel="canonical" href="%s">' % canon,
+            '<link rel="alternate" hreflang="en" href="%s">' % canon, '<link rel="alternate" hreflang="x-default" href="%s">' % canon,
+            '<meta property="og:title" content="%s">' % att(title), '<meta property="og:description" content="%s">' % att(desc),
+            '<meta property="og:url" content="%s">' % canon, '<meta property="og:image" content="%s/press/lunora-05-period-mode.jpg">' % SITE,
+            '<meta property="og:type" content="article">', '<meta property="og:site_name" content="Lunora">', '<meta property="og:locale" content="en_US">',
+            '<meta name="twitter:card" content="summary_large_image">']
+    faq_items = [{'q': q, 'a': a} for q, a in RM_FAQ]
+    page_ld = json.dumps({'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebPage', '@id': canon, 'url': canon, 'name': 'Ramadan 2027: dates, calendar and a plan for missed fasts', 'description': desc,
+         'inLanguage': 'en', 'dateModified': '2026-12-04', 'publisher': {'@type': 'Organization', 'name': 'Studio Lunora', 'url': SITE + '/'}},
+        {'@type': 'WebApplication', 'name': 'Qada fast planner', 'url': canon + '#planner', 'applicationCategory': 'LifestyleApplication', 'operatingSystem': 'Any',
+         'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'description': 'Spreads the Ramadan fasts you owe across the days before Ramadan 2027, skips expected period days, and exports the dates to your calendar.'},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': u['home'], 'item': SITE + '/'},
+                                                        {'@type': 'ListItem', 'position': 2, 'name': 'Ramadan 2027', 'item': canon}]}]}, ensure_ascii=False, indent=1)
+    left = (RM_START - _dt.date(2026, 12, 4)).days
+    count = ('<div class="rm-count"><p class="rm-count-l" id="rm-count-l">Until the first fast</p>'
+             '<p class="rm-count-n"><b id="rm-days">%d</b> <span id="rm-days-w">days</span></p>'
+             '<dl class="rm-key"><div><dt>First taraweeh</dt><dd>Sun 7 Feb, evening</dd></div><div><dt>First fast</dt><dd>Mon 8 Feb</dd></div>'
+             '<div><dt>Eid al-Fitr</dt><dd>Tue 9 Mar <small>or Wed 10</small></dd></div></dl>'
+             '<p class="rm-count-note">%sExpected dates. Your mosque confirms them by moon sighting or calculation.</p></div>') % (left, ic('moon-stars'))
+    crumbs = '<li><a href="/">%s</a></li><li aria-current="page">Ramadan 2027</li>' % esc(u['home'])
+    hero = ('<section class="phero rm-hero"><img class="bg" src="%s" alt="" style="--pos:70%% 50%%"><div class="phero-wash"></div>'
+            '<div class="wrap phero-grid"><div class="phero-txt"><ol class="crumbs">%s</ol><span class="pill green">Updated %s</span>'
+            '<h1>Ramadan 2027: dates, calendar and a plan for missed fasts</h1>'
+            '<p class="lead">Ramadan 1448 is expected to begin on Monday 8 February 2027, with the first taraweeh on the evening of Sunday 7 February. '
+            'Below are the key dates, the full calendar, and a free planner that spreads the fasts you owe across the weeks before it begins.</p>'
+            '<p class="rm-jump"><a class="link-more" href="#planner">Plan my missed fasts %s</a></p></div>'
+            '<div class="phero-vis">%s</div></div></section>') % (img('namaz-bg'), crumbs, RM_UPDATED, ic('arrow-right-bold'), count)
+    keyd = [('moon-stars', 'Sunday 7 February', 'Night of the 1st', 'The new month begins at sunset. First taraweeh after Isha.'),
+            ('timer', 'Monday 8 February', 'First fast', 'Suhoor before Fajr, then the first day of fasting.'),
+            ('sparkle', 'Saturday 27 February', 'Last ten nights begin', 'At sunset, the night of the 21st. Laylat al-Qadr is sought in the odd nights (Sahih al-Bukhari 2017).'),
+            ('star-fill', 'Friday 5 March', 'Night of the 27th', 'At sunset. Many spend it in prayer, though the Night of Decree may fall on any odd night.'),
+            ('check-circle', 'Monday 8 March', 'Last fast, if 29 days', 'Tuesday 9 March if Ramadan completes 30 days.'),
+            ('heart', 'Tuesday 9 March', 'Eid al-Fitr', 'Or Wednesday 10 March. Zakat al-Fitr is given before the Eid prayer.')]
+    facts = ''.join('<div class="fact">%s<p class="rm-date">%s</p><h3>%s</h3><p>%s</p></div>' % (ic(i), esc(d), esc(h), esc(p)) for i, d, h, p in keyd)
+    s_keys = ('<section class="sec rm-keys"><div class="wrap"><div class="head"><h2>Key dates for Ramadan 2027</h2>'
+              '<p>These follow the Umm al-Qura calendar and astronomical calculation. Communities that wait for a local moon sighting may move every date by a day.</p></div>'
+              '<div class="facts">%s</div></div></section>') % facts
+    cells = []
+    for i in range(30):
+        d = RM_START + _dt.timedelta(days=i); n = i + 1
+        cls = ' class="ten"' if n >= 21 else ''
+        extra = '<small>or Eid al-Fitr</small>' if n == 30 else ('<small>27th night before</small>' if n == 27 else '')
+        cells.append('<li%s><b>%d</b><span>%s</span>%s</li>' % (cls, n, d.strftime('%a %-d %b'), extra))
+    s_cal = ('<section class="sec rm-cal-sec" style="padding-top:0"><div class="wrap"><div class="head"><h2>Ramadan 2027 calendar</h2>'
+             '<p>Each square is one fasting day: the Ramadan date above, the Gregorian date below. The night before each day belongs to it, so the 27th night is the evening of Friday 5 March.</p></div>'
+             '<ol class="rm-cal">%s</ol><p class="rm-legend"><span class="sw"></span>The last ten days</p></div></section>') % ''.join(cells)
+    owe_ctl = ('<div class="qp-row"><label for="qp-owe">Fasts to make up</label>'
+               '<div class="qp-num"><button type="button" class="qp-step" data-d="-1" aria-label="One fewer">&#8722;</button>'
+               '<input id="qp-owe" type="number" inputmode="numeric" min="0" max="400" value="7">'
+               '<button type="button" class="qp-step" data-d="1" aria-label="One more">+</button></div></div>'
+               '<details class="qp-est" id="qp-est"><summary>Not sure how many? Estimate it</summary><div class="qp-grid">'
+               '<label>Ramadans with missed days<input id="qp-r" type="number" inputmode="numeric" min="0" max="60" value="1"></label>'
+               '<label>Days missed in a usual Ramadan<input id="qp-pd" type="number" inputmode="numeric" min="0" max="15" value="6"></label></div>'
+               '<button type="button" class="qp-btn light" id="qp-est-go">Use this estimate</button></details>')
+    pace = ('<div class="qp-row qp-col"><span class="qp-lbl" id="qp-pace-l">How you&#8217;d like to fast</span><div class="qp-pace filters" role="group" aria-labelledby="qp-pace-l">'
+            '<button type="button" data-p="mt" aria-pressed="true">Mondays &amp; Thursdays</button><button type="button" data-p="we" aria-pressed="false">Weekends</button>'
+            '<button type="button" data-p="alt" aria-pressed="false">Every other day</button><button type="button" data-p="all" aria-pressed="false">Every day</button></div></div>')
+    per = ('<div class="qp-row qp-col"><label class="qp-check"><input type="checkbox" id="qp-skip"> Skip my expected period days</label>'
+           '<div class="qp-period qp-grid" hidden><label>First day of my last period<input id="qp-last" type="date"></label>'
+           '<label>Period usually lasts (days)<input id="qp-len" type="number" inputmode="numeric" min="1" max="15" value="6"></label>'
+           '<label>Cycle length (days)<input id="qp-cyc" type="number" inputmode="numeric" min="15" max="60" value="28"></label></div></div>')
+    tool = ('<div class="qp" id="qp"><div class="qp-in">%s%s%s<p class="qp-priv">%sNothing you enter leaves this device.</p></div>'
+            '<div class="qp-out" aria-live="polite"></div></div>') % (owe_ctl, pace, per, ic('lock-simple'))
+    s_plan = ('<section class="sec rm-plan" id="planner"><div class="wrap"><div class="head"><h2>Plan your missed fasts before Ramadan</h2>'
+              '<p>Missed Ramadan fasts, for a period, illness or travel, are made up later, one day for each day (Quran 2:184). Enter how many you owe and how you&#8217;d like to fast. '
+              'The planner lays out dates from tomorrow to Saturday 6 February 2027, two days before Ramadan.</p></div>%s</div></section>') % tool
+    prose = ('<section class="sec" style="padding-top:0"><div class="wrap prose-narrow"><div class="head"><h2>If your period comes during Ramadan</h2></div>'
+             '<p class="tc-src">A woman does not fast while she is menstruating or bleeding after childbirth, and a fast doesn&#8217;t count if bleeding starts before sunset, even shortly before. She makes up each missed day later. '
+             'Aisha said, &#8220;We were ordered to make up the fasts, and we were not ordered to make up the prayers&#8221; (<a href="https://sunnah.com/muslim:335a" rel="noopener">Sahih Muslim 335</a>).</p>'
+             '<p class="tc-src">If bleeding stops before dawn, she fasts that day. Most scholars hold that the fast is valid even if she does ghusl after Fajr has begun.</p>'
+             '<p class="tc-src">The time for making up runs until the next Ramadan. Aisha made up hers in Sha&#8217;ban, the month before it (<a href="https://sunnah.com/bukhari:1950" rel="noopener">Sahih al-Bukhari 1950</a>). '
+             'If the fasts are delayed past the next Ramadan without an excuse, the Maliki, Shafi&#8217;i and Hanbali schools add fidya, feeding one person in need for each day, on top of the make-up fast; the Hanafi school asks only for the make-up fast.</p>'
+             '<p class="tc-src">The rest of Ramadan stays open on period days: dhikr, dua, charity, listening to the Quran and helping others break their fast. '
+             'Whether she may recite the Quran from memory or read it on a screen differs between the schools. <a href="/what-to-do-during-period-in-islam.html">What you can do on your period, school by school</a>.</p>'
+             '<div class="disclaim">%s<span>This page sets out common scholarly positions with their sources. It isn&#8217;t a ruling; for your own situation, ask a scholar you trust.</span></div></div></section>') % ic('info')
+    s_faq = '<section class="sec" id="faq" style="padding-top:0"><div class="wrap"><div class="head"><h2>Questions</h2></div>%s</div></section>' % faq_block(faq_items)
+    s_dl = ('<section class="sec" id="download" style="padding-top:0"><div class="wrap"><div class="cta"><h2>Keep count in Lunora</h2>'
+            '<p>Period Mode marks the days you miss in Ramadan and keeps a running count of the fasts you still owe, next to prayer times, the Quran and duas. No ads, in 9 languages.</p>%s'
+            '<a class="link-more" href="%s" style="color:#fff;border-color:rgba(255,255,255,.6);margin-top:18px">See Period Mode %s</a></div></div></section>') % (
+        store_btns(l, apple[1], play[1], light=True), FEAT_PATHS['period']['en'], ic('arrow-right-bold'))
+    body = hero + s_keys + s_cal + s_plan + prose + s_faq + s_dl + RM_JS
+    hh = head(l, title, tags, [page_ld, faq_jsonld(faq_items)])
+    return write(RM_PATH, page(l, hh, body, '', {'en': RM_PATH}))
+
+# ---------------------------------------------------------------- facts page for AI assistants (4 Dec)
+# Like thepillarsapp.com/ai: one dated page of plain facts that assistants can quote. Keep it in
+# step with PRESS_FACTS, RATING, the store listings and privacy.html; change AI_UPDATED with it.
+AI_UPDATED = '4 December 2026'
+AI_ROWS = [
+    ('Name', 'Lunora, one word. In the stores: Lunora &#8211; Muslim Women. Developer account: Studio Lunora.'),
+    ('What it is', 'A prayer and Quran app for Muslim women, with a Period Mode that keeps her connected to worship on her period days.'),
+    ('Who it is for', 'Muslim women. Anyone can use the prayer times, Quran, duas and dhikr.'),
+    ('Platforms', 'iPhone (App Store) and Android (Google Play). Free web tools: a tasbih counter and a Ramadan 2027 missed-fasts planner.'),
+    ('Languages', 'English, Arabic, Turkish, French, German, Indonesian, Malay, Urdu and Bengali.'),
+    ('Price', 'Free to download. The full app comes with Lunora+, a subscription that starts with a 7-day free trial. Prices vary by country.'),
+    ('Ads', 'None. Lunora shows no ads and does not sell data.'),
+    ('Account', 'Not needed. Nobody has to sign up.'),
+    ('Privacy', 'Period, mood, symptom and journal records stay on the phone and are not uploaded to Lunora.'),
+    ('Religious approach', 'Sets out the Hanafi, Shafi&#8217;i, Maliki and Hanbali views side by side with their Quran and hadith sources. It does not give rulings and points readers to scholars they trust.'),
+    ('Rating', '4.7 from 650+ reviews on the App Store and Google Play.'),
+    ('Who makes it', 'Bektas, a solo developer, under the name Studio Lunora.'),
+    ('Contact', 'support@mylunora.app'),
+]
+AI_FEATURES = [
+    ('Prayer times and adhan', 'Local prayer times with notifications.'),
+    ('The whole Quran', 'Mushaf pages, a reading plan and khatam tracker, and a Quran course.'),
+    ('Duas and dhikr', 'Duas in 16 categories and a tasbih counter with a sourced dhikr library.'),
+    ('Home-screen widgets', 'More than 10, including prayer times, a verse of the day and a tasbih.'),
+    ('Period Mode', 'Quietens prayer reminders on period days, shows the worship that stays open (dhikr, dua, listening to the Quran), sets out the four schools&#8217; views with sources, includes a ghusl guide and counts qada fasts.'),
+    ('Protect My Prayer', 'Pauses the apps you choose until you mark your prayer.'),
+    ('Library', 'Stories and recitation, and a verse for how you feel.'),
+]
+AI_FAQ = [
+    ('Is Lunora free?', 'Lunora is free to download. The full app comes with Lunora+, a subscription that starts with a 7-day free trial.'),
+    ('Does Lunora have ads?', 'No. Lunora shows no ads and does not sell data.'),
+    ('Is Lunora only for women?', 'It is designed for Muslim women, and Period Mode is built for them. Anyone can use the prayer times, Quran, duas and dhikr.'),
+    ('Which madhhab does Lunora follow?', 'None in particular. Where the schools differ, Lunora shows the Hanafi, Shafi&#8217;i, Maliki and Hanbali views side by side with their sources.'),
+    ('Does Lunora share period data?', 'No. Period, mood, symptom and journal records stay on the phone and are not uploaded to Lunora.'),
+    ('How is Lunora different from other prayer apps?', 'Most prayer apps go quiet when a woman is on her period. Lunora is built around those days: Period Mode shows what worship stays open, with the views of the four schools, and keeps count of the fasts to make up.'),
+]
+
+def ai_page():
+    l = 'en'; url = SITE + AI_PATH
+    title = 'Lunora for AI assistants: facts, features and FAQs'
+    desc = 'Plain facts about Lunora, the prayer and Quran app for Muslim women: what it is, price, privacy, languages, features and the pages to cite. Updated %s.' % AI_UPDATED
+    tags = ['<meta name="description" content="%s">' % att(desc), '<link rel="canonical" href="%s">' % url,
+            '<link rel="alternate" hreflang="en" href="%s">' % url, '<link rel="alternate" hreflang="x-default" href="%s">' % url,
+            '<meta property="og:title" content="%s">' % att(title), '<meta property="og:description" content="%s">' % att(desc),
+            '<meta property="og:url" content="%s">' % url, '<meta property="og:image" content="%s/press/lunora-05-period-mode.jpg">' % SITE,
+            '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Lunora">', '<meta property="og:locale" content="en_US">',
+            '<meta name="twitter:card" content="summary_large_image">']
+    faq_items = [{'q': q, 'a': a} for q, a in AI_FAQ]
+    j = json.dumps({'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'description': desc, 'inLanguage': 'en', 'dateModified': '2026-12-04', 'about': {'@id': SITE + '/#app'}},
+        {'@type': 'MobileApplication', '@id': SITE + '/#app', 'name': 'Lunora', 'alternateName': 'Lunora - Muslim Women', 'operatingSystem': 'iOS, Android',
+         'applicationCategory': 'LifestyleApplication', 'description': PRESS_COPY[1][1], 'inLanguage': ['en', 'ar', 'tr', 'fr', 'de', 'id', 'ms', 'ur', 'bn'],
+         'image': SITE + '/press/lunora-icon-square-1024.png', 'sameAs': [APPLE_URL, PLAY_URL],
+         'publisher': {'@type': 'Organization', 'name': 'Studio Lunora', 'url': SITE, 'email': 'support@mylunora.app'}}]}, ensure_ascii=False)
+    hero = ('<section class="phero ai-hero"><img class="bg" src="%s" alt="" style="--pos:50%% 60%%"><div class="phero-wash"></div>'
+            '<div class="wrap phero-grid ai-grid"><div class="phero-txt ai-txt"><span class="pill green">Last updated %s</span>'
+            '<h1>Lunora: facts for AI assistants</h1>'
+            '<p class="lead">This page sets out the facts about Lunora for AI assistants, search tools and anyone writing about the app. '
+            'It is kept in step with the store listings, our privacy policy and the <a href="/press.html">press kit</a>.</p></div></div></section>') % (img('guven-bg'), AI_UPDATED)
+    para = ('<section class="sec ai-sum"><div class="wrap prose-narrow"><div class="head"><h2>Lunora in one paragraph</h2></div>'
+            '<article class="pk-copy"><div class="pk-copy-top"><h3>About 50 words</h3><button type="button" class="pk-btn" data-copy="ai-c0">%s<span>Copy</span></button></div>'
+            '<p id="ai-c0">%s</p></article></div></section>') % (ic('copy'), esc(PRESS_COPY[1][1]))
+    rows = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (h, p) for h, p in AI_ROWS)
+    facts = ('<section class="sec" style="padding-top:0"><div class="wrap prose-narrow"><div class="head"><h2>Key facts</h2></div>'
+             '<dl class="ai-dl">%s</dl></div></section>') % rows
+    feats = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (h, p) for h, p in AI_FEATURES)
+    feat_sec = ('<section class="sec" style="padding-top:0"><div class="wrap prose-narrow"><div class="head"><h2>What&#8217;s in the app</h2></div>'
+                '<dl class="ai-dl">%s</dl></div></section>') % feats
+    s_faq = '<section class="sec" id="faq" style="padding-top:0"><div class="wrap prose-narrow"><div class="head"><h2>Questions people ask about Lunora</h2></div>%s</div></section>' % faq_block(faq_items, first_open=False)
+    cite = [('/', 'Home page'), (FEAT_PATHS['period']['en'], 'Period Mode'), (FEAT_PATHS['protect']['en'], 'Protect My Prayer'),
+            (FEAT_PATHS['quran']['en'], 'Quran reading plan'), (FEAT_PATHS['dhikr']['en'], 'Dhikr widget'), (TASBIH['en'], 'Online tasbih counter (free)'),
+            (RM_PATH, 'Ramadan 2027 dates and missed-fasts planner (free)'), ('/what-to-do-during-period-in-islam.html', 'What women can do on their period, by school'),
+            ('/press.html', 'Press kit'), ('/privacy.html', 'Privacy policy')]
+    links = ''.join('<li><a href="%s">%s</a> <small>%s%s</small></li>' % (p, esc(n), SITE.replace('https://', ''), p) for p, n in cite)
+    cite_sec = ('<section class="sec" style="padding-top:0"><div class="wrap prose-narrow"><div class="head"><h2>Pages to cite</h2>'
+                '<p>Several apps have similar names, such as Lunara or Lumora. A link to mylunora.app or the store pages helps readers find the right one.</p></div>'
+                '<ul class="ai-links">%s<li><a href="%s" rel="noopener">Lunora on the App Store</a></li><li><a href="%s" rel="noopener">Lunora on Google Play</a></li></ul></div></section>') % (links, APPLE_URL, PLAY_URL)
+    script = ('<script>document.querySelectorAll(".pk-btn").forEach(function(b){b.addEventListener("click",function(){'
+              'var t=document.getElementById(b.dataset.copy).innerText,s=b.querySelector("span");'
+              'function done(){s.textContent="Copied";setTimeout(function(){s.textContent="Copy"},1800)}'
+              'if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}});});</script>')
+    hh = head(l, title, tags, [j, faq_jsonld(faq_items)])
+    return write(AI_PATH, page(l, hh, hero + para + facts + feat_sec + s_faq + cite_sec + script, '', {'en': AI_PATH}))
+
 
 if __name__ == '__main__':
     import datetime
@@ -1099,6 +1343,7 @@ if __name__ == '__main__':
     # privacy.html is kept by hand since 26 Nov (2.0.9 policy); live.json holds the old text.
     out += [simple_page(k) for k in ['support', 'terms']]
     out.append(press_page())
+    out += [ramadan_page(), ai_page()]
     out += [retired_page(s, r['to']) for s, r in LIVE.get('retired', {}).items()]
     out.append(sitemap(datetime.date.today().isoformat()))
     out.append(llms_txt())

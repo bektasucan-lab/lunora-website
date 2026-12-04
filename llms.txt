@@ -8,16 +8,19 @@
 - Languages (app and site): English (en), Türkçe (tr), العربية (ar), Deutsch (de), Français (fr), Bahasa Indonesia (id), বাংলা (bn), Bahasa Melayu (ms), اردو (ur)
 - Rating: 4.7 · 650+ reviews on the App Store and Google Play
 - Religious content presents scholarly views with sources; the app and site do not issue rulings.
-- Free web tool: an online tasbih (dhikr) counter, in every language below.
+- Free web tools: an online tasbih (dhikr) counter, in every language below, and a Ramadan 2027 dates page with a planner for making up missed fasts.
+- Facts for AI assistants (kept up to date): https://mylunora.app/ai.html
 
 ## Main pages (English)
 
 - [Lunora — Islamic App for Muslim Women | iPhone & Android](https://mylunora.app/)
+- [Lunora for AI assistants: facts, features and FAQs](https://mylunora.app/ai.html)
 - [Period Mode: Worship During Menstruation, Four Madhhabs & Qada Tracker](https://mylunora.app/period-mode.html)
 - [Protect My Prayer: Apps Wait Until You Pray for iPhone & Android](https://mylunora.app/protect-my-prayer.html)
 - [Quran Reading Plan & Khatam Tracker for Muslim Women](https://mylunora.app/quran-reading-plan.html)
 - [Dhikr Widget & Tasbih Counter for iPhone and Android](https://mylunora.app/dhikr-widget.html)
 - [Online Tasbih Counter: Free Digital Dhikr Counter](https://mylunora.app/tasbih-counter.html)
+- [Ramadan 2027: Dates, Calendar & Missed Fasts Planner](https://mylunora.app/ramadan-2027.html)
 - [Lunora Blog — Spiritual Guidance for Muslim Women](https://mylunora.app/blog.html)
 - [Support](https://mylunora.app/support.html)
 - [Privacy Policy](https://mylunora.app/privacy.html)
