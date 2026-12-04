@@ -1,0 +1,190 @@
+{
+ "lang": "tr",
+ "ramadan": {
+  "path": "/tr/ramazan-2027.html",
+  "intl": "tr-TR",
+  "crumb": "Ramazan 2027",
+  "title": "2027 Ramazan Ne Zaman? Takvim ve Kaza Orucu Planı | Lunora",
+  "desc": "2027 Ramazan’ı 8 Şubat Pazartesi başlıyor, Ramazan Bayramı 9 Mart’ta. Önemli tarihler, tam takvim ve tutamadığınız oruçlar için kaza orucu planlayıcısı.",
+  "pill": "4 Aralık 2026’da güncellendi",
+  "h1": "2027 Ramazan ne zaman? Tarihler, takvim ve kaza orucu planı",
+  "lead": "2027 Ramazan ne zaman? Hicrî 1448 Ramazan’ının 8 Şubat 2027 Pazartesi günü başlaması bekleniyor; ilk teravih 7 Şubat Pazar akşamı kılınır. Aşağıda önemli tarihleri, tam takvimi ve borcunuz olan kaza oruçlarını Ramazan’a kadar olan haftalara yayan bir planlayıcıyı bulacaksınız.",
+  "jump": "Kaza oruçlarımı planla",
+  "count_l": "İlk oruca kalan",
+  "day": "gün",
+  "days": "gün",
+  "began": "Ramazan başladı",
+  "passed": "Ramazan 2027 geride kaldı",
+  "count_rows": [
+   [
+    "İlk teravih",
+    "7 Şubat Pazar akşamı",
+    ""
+   ],
+   [
+    "İlk oruç",
+    "8 Şubat Pazartesi",
+    ""
+   ],
+   [
+    "Ramazan Bayramı",
+    "9 Mart Salı",
+    "veya 10 Mart Çarşamba"
+   ]
+  ],
+  "count_note": "Beklenen tarihlerdir. Kesin tarihi camiler ve dinî makamlar hilâl gözlemi ya da hesapla duyurur.",
+  "keys_h": "Ramazan 2027 için önemli tarihler",
+  "keys_p": "Tarihler Ümmülkurâ takvimine ve astronomik hesaba göre verilmiştir. Diyanet İşleri Başkanlığı’nın 2027 dinî günler listesi de Ramazan’ın başlangıcını 8 Şubat Pazartesi, Kadir Gecesi’ni 5 Mart Cuma, Ramazan Bayramı’nı 9–11 Mart olarak gösteriyor. Hilâlin yerel olarak görülmesini bekleyen topluluklar tarihleri bir gün kaydırabilir; bulunduğunuz yerin dinî makamının ilanına bakın.",
+  "keys": [
+   [
+    "7 Şubat Pazar",
+    "Ramazan’ın 1. gecesi",
+    "Ramazan ayı gün batımıyla başlar. İlk teravih yatsı namazından sonra kılınır."
+   ],
+   [
+    "8 Şubat Pazartesi",
+    "İlk oruç",
+    "Fecirden önce sahur, ardından orucun ilk günü."
+   ],
+   [
+    "27 Şubat Cumartesi",
+    "Son on gece başlıyor",
+    "Gün batımında, 21. gece. Kadir Gecesi son on günün tek gecelerinde aranır (Buhârî 2017)."
+   ],
+   [
+    "5 Mart Cuma",
+    "27. gece, Kadir Gecesi",
+    "Gün batımında başlar. Türkiye’de Kadir Gecesi olarak ihya edilir; yine de Kadir Gecesi son on günün herhangi bir tek gecesine denk gelebilir."
+   ],
+   [
+    "8 Mart Pazartesi",
+    "Son oruç (Ramazan 29 gün çekerse)",
+    "Ramazan 30 gün çekerse son oruç 9 Mart Salı günü tutulur."
+   ],
+   [
+    "9 Mart Salı",
+    "Ramazan Bayramı",
+    "Ya da 10 Mart Çarşamba. Fitre (sadaka-i fıtr) bayram namazından önce verilir; birçok kişi Ramazan içinde verir."
+   ]
+  ],
+  "cal_h": "Ramazan 2027 takvimi",
+  "cal_p": "Her kare bir oruç gününü gösterir: üstte Ramazan’ın kaçıncı günü olduğu, altta miladî tarih. Her günden önceki gece o güne sayılır; bu yüzden 27. gece 5 Mart Cuma akşamıdır.",
+  "wd": [
+   "Pzt",
+   "Sal",
+   "Çar",
+   "Per",
+   "Cum",
+   "Cmt",
+   "Paz"
+  ],
+  "mon": [
+   "Oca",
+   "Şub",
+   "Mar",
+   "Nis",
+   "May",
+   "Haz",
+   "Tem",
+   "Ağu",
+   "Eyl",
+   "Eki",
+   "Kas",
+   "Ara"
+  ],
+  "cell": "{wd} {d} {mon}",
+  "cal_27": "Önceki akşam 27. gece",
+  "cal_30": "veya Ramazan Bayramı",
+  "legend": "Son on gün",
+  "plan_h": "Ramazan’dan önce kaza oruçlarınızı planlayın",
+  "plan_p": "Adet, hastalık veya yolculuk yüzünden tutulamayan Ramazan oruçları sonradan, gün sayısınca kaza edilir (Bakara 2:184). Kaç gün borcunuz olduğunu ve nasıl oruç tutmak istediğinizi girin. Planlayıcı, yarından başlayarak Ramazan’dan iki gün önceki 6 Şubat 2027 Cumartesi gününe kadar tarihleri sıralar.",
+  "owe_l": "Kaza edilecek oruç",
+  "fewer": "Bir eksilt",
+  "more": "Bir ekle",
+  "est_sum": "Kaç gün olduğunu bilmiyor musunuz? Tahmin edin",
+  "est_r": "Oruç tutulamayan Ramazan sayısı",
+  "est_pd": "Bir Ramazan’da genelde tutulamayan gün",
+  "est_go": "Bu tahmini kullan",
+  "pace_l": "Nasıl oruç tutmak istersiniz?",
+  "paces": [
+   "Pazartesi ve Perşembe",
+   "Hafta sonları",
+   "Gün aşırı",
+   "Her gün"
+  ],
+  "skip_l": "Beklenen adet günlerimi atla",
+  "last_l": "Son adetimin ilk günü",
+  "len_l": "Adetim genelde kaç gün sürer",
+  "cyc_l": "Döngü uzunluğu (gün)",
+  "priv": "Girdiğiniz hiçbir bilgi bu cihazdan çıkmaz.",
+  "js": {
+   "kicker": "Planınız",
+   "finish": "{date} tarihine kadar bitirebilirsiniz",
+   "sub": "{n} kaza orucu; Ramazan’dan önce {gap} gün payınız var.",
+   "sub_1": "1 kaza orucu; Ramazan’dan önce {gap} gün payınız var.",
+   "warn_k": "Bu tempoda gün yetmiyor",
+   "warn_h": "{n} oruçtan {fit} tanesi Ramazan’dan önce tutulabiliyor",
+   "warn_p": "Yukarıdan daha sık bir tempo seçin. Yetişmeyen oruçları bayramdan sonra da kaza edebilirsiniz.",
+   "none": "Kaza edilecek oruç yok. Allah oruçlarınızı kabul etsin.",
+   "ics": "Takvimime ekle",
+   "copy": "Tarihleri kopyala",
+   "copied": "Kopyalandı",
+   "ics_sum": "Kaza orucu ({i}/{n})",
+   "ics_desc": "Kaza orucu. mylunora.app ile planlandı",
+   "ics_file": "kaza-orucu-ramazan-2027.ics"
+  },
+  "prose_h": "Ramazan’da adet görürseniz",
+  "prose": [
+   "Kadın adet (hayız) veya lohusalık hâlinde oruç tutmaz; güneş batmadan hemen önce bile olsa kanama başlarsa o günün orucu geçerli olmaz. Tutamadığı her günü sonradan kaza eder. Hz. Âişe şöyle demiştir: “Bize orucun kazası emredilirdi, namazın kazası emredilmezdi” (<a href=\"https://sunnah.com/muslim:335c\" rel=\"noopener\">Müslim 335</a>).",
+   "Kanama fecirden önce kesilirse o gün oruç tutulur. Âlimlerin çoğuna göre, gusül fecir girdikten sonra alınsa da oruç geçerlidir.",
+   "Kaza için süre bir sonraki Ramazan’a kadardır. Hz. Âişe kazalarını Şâban’da, yani Ramazan’dan önceki ayda tutardı (<a href=\"https://sunnah.com/bukhari:1950\" rel=\"noopener\">Buhârî 1950</a>). Hanefî mezhebine göre özürsüz geciktirilen oruç için yalnızca kaza gerekir; Mâlikî, Şâfiî ve Hanbelî mezheplerinde ise kazanın üstüne her gün için bir yoksulu doyuracak kadar fidye de eklenir.",
+   "Adet günlerinde de Ramazan’ın bereketinden uzak kalmazsınız: zikir, dua, sadaka, Kur’an dinlemek ve oruçlulara iftar hazırlamak bu günlerde de mümkündür. Kur’an’ı ezberden ya da ekrandan okumanın caiz olup olmadığı konusunda mezhepler farklı görüşlere sahiptir. <a href=\"{period_guide}\">Adet döneminde neler yapılabilir: mezheplere göre rehber</a>."
+  ],
+  "disclaim": "Bu sayfa yaygın ilmî görüşleri kaynaklarıyla aktarır; fetva değildir. Kendi durumunuz için güvendiğiniz bir hocaya danışın.",
+  "faq_h": "Sık sorulan sorular",
+  "faq": [
+   [
+    "2027 Ramazan ne zaman başlıyor?",
+    "Ramazan 2027’nin 8 Şubat 2027 Pazartesi günü başlaması bekleniyor; ilk teravih 7 Şubat Pazar akşamı kılınır. Hilâlin yerel olarak görülmesini bekleyen topluluklar bir gün sonra başlayabilir; bu yüzden bulunduğunuz yerin dinî makamının ilanını takip edin."
+   ],
+   [
+    "2027 Ramazan Bayramı ne zaman?",
+    "Ramazan Bayramı’nın 9 Mart 2027 Salı günü olması bekleniyor. Ramazan 30 gün çekerse bayram 10 Mart Çarşamba’ya kayar."
+   ],
+   [
+    "Ramazan 2027’ye kaç gün kaldı?",
+    "Sayfanın en üstündeki geri sayım, cihazınızın tarihine göre her gün kendiliğinden güncellenir."
+   ],
+   [
+    "Adetliyken oruç tutulur mu?",
+    "Hayır. Kadın adet veya lohusalık hâlinde oruç tutmaz; güneş batmadan önce kanama başlarsa o günün orucu geçerli olmaz. Tutulamayan her gün sonradan kaza edilir. Hz. Âişe şöyle demiştir: “Bize orucun kazası emredilirdi, namazın kazası emredilmezdi” (Müslim 335)."
+   ],
+   [
+    "Kaza orucu nasıl tutulur?",
+    "Kaza orucu da farz bir oruçtur; tutamadığınız gün sayısınca, Ramazan dışında ve bayram günleri hariç istediğiniz bir günde tutulur. Peş peşe tutmak zorunda değilsiniz; Pazartesi ve Perşembe, hafta sonları veya gün aşırı gibi size uygun bir düzen seçebilirsiniz. Yukarıdaki planlayıcı bu düzeni tarihlere döker. Hanefî mezhebinde kaza orucuna geceden, yani fecirden önce niyet edilir ve tutulan orucun kaza orucu olduğu belirlenir; diğer mezheplerde de farz oruç için geceden niyet şarttır. Niyet kalple yapılır. Kendi durumunuz için güvendiğiniz bir hocaya danışın."
+   ],
+   [
+    "Kaza oruçlarını bir sonraki Ramazan’dan önce tutmak şart mı?",
+    "Kaza için süre bir sonraki Ramazan’a kadardır; Hz. Âişe kazalarını Şâban’da tutardı (Buhârî 1950). Hanefî mezhebine göre özürsüz geciktirilen oruç için yalnızca kaza gerekir; Mâlikî, Şâfiî ve Hanbelî mezheplerinde kazaya ek olarak her gün için bir yoksulu doyuracak kadar fidye de gerekir."
+   ],
+   [
+    "Kaç kaza orucum olduğunu bilmiyorsam ne yapmalıyım?",
+    "Âlimler genel olarak en iyi tahmini yapmanızı, emin değilseniz borcun tamamen ödenmesi için yüksek olan sayıyı seçmenizi öğütler. Planlayıcıdaki tahmin aracı (oruç tutulamayan Ramazan sayısı çarpı genelde tutulamayan gün sayısı) size bir başlangıç noktası verir."
+   ],
+   [
+    "Kaza orucu yerine fidye verebilir miyim?",
+    "Fidye, oruç tutmaya şu an gücü olmayan ve sonradan da tutma ihtimali bulunmayan kişiler, örneğin çok yaşlılar veya kronik hastalar için oruç yerine geçer. Adet geçici bir durumdur; bu yüzden o günler oruç tutularak kaza edilir."
+   ]
+  ],
+  "cta_h": "Sayımı Lunora’da tutun",
+  "cta_p": "Dönem Modu, Ramazan’da tutamadığınız günleri işaretler ve borcunuz kalan kaza oruçlarının sayısını sizin için tutar; namaz vakitleri, Kur’an ve dualar da yanı başınızda. Reklamsız, 9 dilde.",
+  "cta_link": "Dönem Modu’nu görün",
+  "guide_k": "Ramazan 2027",
+  "guide_h": "2027 Ramazan tarihleri ve kaza orucu planlayıcısı",
+  "guide_p": "Önemli tarihler, tam takvim ve borcunuz olan oruçlar için, bilgileriniz cihazınızda kalan bir planlayıcı.",
+  "foot": "Ramazan 2027",
+  "ld_name": "2027 Ramazan ne zaman? Tarihler, takvim ve kaza orucu planı",
+  "planner": "Kaza orucu planlayıcısı",
+  "planner_desc": "Borcunuz olan Ramazan oruçlarını Ramazan 2027’den önceki günlere yayar, beklenen adet günlerini atlar ve tarihleri takviminize aktarır."
+ }
+}

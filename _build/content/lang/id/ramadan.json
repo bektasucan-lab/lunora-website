@@ -1,0 +1,191 @@
+{
+ "lang": "id",
+ "ramadan": {
+  "path": "/id/puasa-ramadhan-2027.html",
+  "intl": "id-ID",
+  "crumb": "Puasa Ramadhan 2027",
+  "title": "Puasa Ramadhan 2027: Jadwal, Kalender & Qadha | Lunora",
+  "desc": "Puasa Ramadhan 2027 diperkirakan mulai Senin 8 Februari, Idulfitri 9 Maret. Jadwal penting, kalender lengkap, dan perencana untuk mengqadha puasa yang terlewat.",
+  "pill": "Diperbarui 4 Desember 2026",
+  "h1": "Puasa Ramadhan 2027: jadwal, kalender, dan rencana qadha puasa",
+  "lead": "Puasa Ramadhan 2027 (1 Ramadhan 1448 H) diperkirakan jatuh pada Senin 8 Februari 2027, dengan tarawih pertama pada Minggu malam, 7 Februari. Di bawah ini ada jadwal pentingnya, kalender lengkap, dan perencana yang menyebar utang puasamu ke minggu-minggu sebelum Ramadhan tiba.",
+  "jump": "Rencanakan qadha puasaku",
+  "count_l": "Menuju puasa pertama",
+  "day": "hari",
+  "days": "hari",
+  "began": "Ramadhan sudah dimulai",
+  "passed": "Ramadhan 2027 sudah lewat",
+  "count_rows": [
+   [
+    "Tarawih pertama",
+    "Min 7 Feb, malam",
+    ""
+   ],
+   [
+    "Puasa pertama",
+    "Sen 8 Feb",
+    ""
+   ],
+   [
+    "Idulfitri",
+    "Sel 9 Mar",
+    "atau Rab 10"
+   ]
+  ],
+  "count_note": "Tanggal perkiraan. Penetapan resminya mengikuti pengumuman pemerintah atau ormas yang kamu ikuti, lewat hisab atau rukyat hilal.",
+  "keys_h": "Jadwal penting Ramadhan 2027",
+  "keys_p": "Tanggal-tanggal ini mengikuti kalender Ummul Qura dan perhitungan astronomi. Bagi yang menunggu rukyat hilal setempat, setiap tanggal bisa bergeser sehari. Untuk kepastiannya, tunggu pengumuman resmi (sidang isbat).",
+  "keys": [
+   [
+    "Minggu 7 Februari",
+    "Malam pertama",
+    "Bulan baru dimulai saat magrib. Tarawih pertama setelah Isya."
+   ],
+   [
+    "Senin 8 Februari",
+    "Puasa pertama",
+    "Sahur sebelum Subuh, lalu hari pertama berpuasa."
+   ],
+   [
+    "Sabtu 27 Februari",
+    "Sepuluh malam terakhir dimulai",
+    "Saat magrib, malam ke-21. Lailatul Qadar dicari pada malam-malam ganjil (HR. Bukhari no. 2017)."
+   ],
+   [
+    "Jumat 5 Maret",
+    "Malam ke-27",
+    "Saat magrib. Banyak orang menghidupkannya dengan salat, meski Lailatul Qadar bisa jatuh pada malam ganjil mana pun."
+   ],
+   [
+    "Senin 8 Maret",
+    "Puasa terakhir, jika 29 hari",
+    "Selasa 9 Maret jika Ramadhan genap 30 hari."
+   ],
+   [
+    "Selasa 9 Maret",
+    "Idulfitri",
+    "Atau Rabu 10 Maret. Zakat fitrah ditunaikan sebelum salat Id."
+   ]
+  ],
+  "cal_h": "Kalender Ramadhan 2027",
+  "cal_p": "Setiap kotak adalah satu hari puasa: tanggal Ramadhan di atas, tanggal Masehi di bawah. Malamnya dihitung bersama hari sesudahnya, jadi malam ke-27 jatuh pada Jumat malam, 5 Maret.",
+  "wd": [
+   "Sen",
+   "Sel",
+   "Rab",
+   "Kam",
+   "Jum",
+   "Sab",
+   "Min"
+  ],
+  "mon": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "Mei",
+   "Jun",
+   "Jul",
+   "Agu",
+   "Sep",
+   "Okt",
+   "Nov",
+   "Des"
+  ],
+  "cell": "{wd} {d} {mon}",
+  "cal_27": "Malam ke-27 sebelumnya",
+  "cal_30": "atau Idulfitri",
+  "legend": "Sepuluh hari terakhir",
+  "plan_h": "Rencanakan qadha puasamu sebelum Ramadhan",
+  "plan_p": "Puasa Ramadhan yang terlewat, karena haid, sakit, atau safar, diqadha di hari lain, satu hari untuk setiap hari yang ditinggalkan (QS. Al-Baqarah 2:184). Isi berapa hari utang puasamu dan bagaimana kamu ingin berpuasa. Perencana ini menyusun tanggal dari besok sampai Sabtu 6 Februari 2027, dua hari sebelum Ramadhan.",
+  "owe_l": "Puasa yang harus diqadha",
+  "fewer": "Kurangi satu",
+  "more": "Tambah satu",
+  "est_sum": "Tidak yakin jumlahnya? Perkirakan dulu",
+  "est_r": "Jumlah Ramadhan dengan puasa terlewat",
+  "est_pd": "Rata-rata hari terlewat per Ramadhan",
+  "est_go": "Pakai perkiraan ini",
+  "pace_l": "Cara berpuasa yang kamu inginkan",
+  "paces": [
+   "Senin &amp; Kamis",
+   "Akhir pekan",
+   "Selang sehari",
+   "Setiap hari"
+  ],
+  "skip_l": "Lewati perkiraan hari haidku",
+  "last_l": "Hari pertama haid terakhirku",
+  "len_l": "Haidku biasanya berlangsung (hari)",
+  "cyc_l": "Panjang siklus (hari)",
+  "priv": "Apa pun yang kamu isi tidak keluar dari perangkat ini.",
+  "js": {
+   "kicker": "Rencanamu",
+   "finish": "Kamu bisa selesai pada {date}",
+   "sub": "{n} hari puasa, dengan sisa {gap} hari sebelum Ramadhan.",
+   "sub_1": "1 hari puasa, dengan sisa {gap} hari sebelum Ramadhan.",
+   "warn_k": "Hari tidak cukup dengan ritme ini",
+   "warn_h": "{fit} dari {n} hari puasa muat sebelum Ramadhan",
+   "warn_p": "Coba ritme yang lebih sering di atas. Puasa yang tidak muat tetap bisa diqadha setelah Idulfitri.",
+   "none": "Tidak ada yang perlu diqadha. Semoga Allah menerima puasamu.",
+   "ics": "Tambahkan ke kalenderku",
+   "copy": "Salin tanggalnya",
+   "copied": "Tersalin",
+   "ics_sum": "Puasa qadha ({i} dari {n})",
+   "ics_desc": "Puasa qadha. Direncanakan dengan mylunora.app",
+   "ics_file": "qadha-puasa-ramadhan-2027.ics"
+  },
+  "prose_h": "Jika haid datang di bulan Ramadhan",
+  "prose": [
+   "Perempuan yang sedang haid atau nifas tidak berpuasa, dan puasanya tidak sah bila darah keluar sebelum magrib, sekalipun sesaat sebelumnya. Setiap hari yang terlewat diqadha di lain waktu. Aisyah radhiyallahu &#8216;anha berkata, &#8220;Kami diperintahkan mengqadha puasa, dan tidak diperintahkan mengqadha salat&#8221; (<a href=\"https://sunnah.com/muslim:335c\" rel=\"noopener\">HR. Muslim no. 335</a>).",
+   "Jika darah berhenti sebelum Subuh, ia berpuasa pada hari itu. Menurut jumhur ulama, puasanya sah meski ia baru mandi wajib setelah azan Subuh.",
+   "Waktu qadha berlangsung sampai Ramadhan berikutnya. Aisyah mengqadha puasanya di bulan Syakban, bulan sebelum Ramadhan (<a href=\"https://sunnah.com/bukhari:1950\" rel=\"noopener\">HR. Bukhari no. 1950</a>). Dalam mazhab Syafi&#8217;i, jika qadha ditunda sampai Ramadhan berikutnya tanpa uzur, selain mengqadha ia juga membayar fidyah, yaitu memberi makan satu orang miskin untuk setiap hari yang ditunda. Mazhab Maliki dan Hanbali juga menambahkan fidyah, sedangkan mazhab Hanafi hanya mewajibkan qadha.",
+   "Soal niat: niat tempatnya di hati; melafalkannya hanya untuk membantu. Dalam mazhab Syafi&#8217;i, puasa wajib, termasuk qadha, memerlukan niat pada malam hari sebelum Subuh. Banyak ulama merujuk pada sabda Nabi ﷺ, &#8220;Siapa yang tidak berniat puasa sebelum fajar, tidak ada puasa baginya&#8221; (<a href=\"https://sunnah.com/abudawud:2454\" rel=\"noopener\">HR. Abu Dawud no. 2454</a>). Lafaz niat qadha ada di bagian pertanyaan di bawah.",
+   "Di hari-hari haid, banyak amalan Ramadhan tetap bisa dilakukan: dzikir, doa, sedekah, mendengarkan Al-Qur&#8217;an, dan membantu orang lain berbuka. Boleh tidaknya membaca Al-Qur&#8217;an dari hafalan atau dari layar berbeda antarmazhab. <a href=\"{period_guide}\">Apa yang boleh kamu lakukan saat haid, mazhab demi mazhab</a>."
+  ],
+  "disclaim": "Halaman ini memaparkan pandangan ulama yang umum beserta sumbernya. Ini bukan fatwa; untuk keadaanmu sendiri, tanyakan kepada ulama atau ustazah yang kamu percaya.",
+  "faq_h": "Pertanyaan",
+  "faq": [
+   [
+    "Kapan puasa Ramadhan 2027 dimulai?",
+    "Ramadhan 2027 diperkirakan dimulai pada Senin 8 Februari 2027, jadi tarawih pertama pada Minggu malam, 7 Februari. Pihak yang menunggu rukyat hilal setempat bisa mulai sehari kemudian, jadi tunggu pengumuman resmi dan kabar dari masjid atau ormas yang kamu ikuti."
+   ],
+   [
+    "Kapan Idulfitri 2027?",
+    "Idulfitri diperkirakan jatuh pada Selasa 9 Maret 2027. Jika Ramadhan genap 30 hari, Idulfitri jatuh pada Rabu 10 Maret."
+   ],
+   [
+    "Berapa hari lagi menuju Ramadhan 2027?",
+    "Hitung mundur di bagian atas halaman ini diperbarui setiap hari sesuai tanggal di perangkatmu."
+   ],
+   [
+    "Bolehkah puasa saat haid?",
+    "Tidak. Perempuan yang sedang haid atau nifas tidak berpuasa, dan puasanya tidak sah bila darah keluar sebelum magrib. Setiap hari yang terlewat diqadha di lain waktu. Aisyah berkata, &#8220;Kami diperintahkan mengqadha puasa, dan tidak diperintahkan mengqadha salat&#8221; (HR. Muslim no. 335)."
+   ],
+   [
+    "Apakah qadha puasa harus selesai sebelum Ramadhan berikutnya?",
+    "Waktu qadha berlangsung sampai Ramadhan berikutnya; Aisyah mengqadha puasanya di bulan Syakban, bulan sebelum Ramadhan (HR. Bukhari no. 1950). Dalam mazhab Syafi&#8217;i, jika ditunda sampai Ramadhan berikutnya tanpa uzur, selain mengqadha ia juga membayar fidyah, yaitu memberi makan satu orang miskin untuk setiap hari. Mazhab Maliki dan Hanbali juga menambahkan fidyah. Mazhab Hanafi hanya mewajibkan qadha."
+   ],
+   [
+    "Bagaimana kalau aku tidak tahu berapa hari utang puasaku?",
+    "Para ulama umumnya menganjurkan memperkirakan sebaik mungkin dan, bila ragu, memilih jumlah yang lebih banyak agar utang itu lunas. Perkiraan di perencana (jumlah Ramadhan yang ada puasa terlewat dikali hari yang biasanya terlewat) bisa jadi titik awal."
+   ],
+   [
+    "Bolehkah membayar fidyah sebagai ganti qadha puasa?",
+    "Fidyah menggantikan puasa hanya bagi orang yang tidak mampu berpuasa sekarang dan tidak akan mampu nanti, seperti orang yang sangat tua atau sakit menahun. Haid bersifat sementara, jadi hari-hari itu diqadha dengan berpuasa."
+   ],
+   [
+    "Bagaimana niat qadha puasa Ramadhan?",
+    "Niat tempatnya di hati; melafalkannya hanya untuk membantu. Dalam mazhab Syafi&#8217;i, niat puasa wajib harus sudah ada pada malam hari, sebelum Subuh. Lafaz yang umum dipakai: <span dir=\"rtl\" lang=\"ar\">نَوَيْتُ صَوْمَ غَدٍ عَنْ قَضَاءِ فَرْضِ شَهْرِ رَمَضَانَ لِلّٰهِ تَعَالَى</span>. Latinnya: <em>Nawaitu shauma ghadin &#8216;an qadha&#8217;i fardhi syahri Ramadhana lillahi ta&#8217;ala.</em> Artinya: &#8220;Aku berniat puasa esok hari untuk mengqadha puasa wajib bulan Ramadhan karena Allah Ta&#8217;ala.&#8221; Dalam mazhab Syafi&#8217;i, jika lupa berniat pada malam harinya, puasa hari itu tidak terhitung sebagai qadha dan diganti di hari lain. Untuk keadaanmu sendiri, tanyakan kepada ustazah yang kamu percaya."
+   ]
+  ],
+  "cta_h": "Catat hitungannya di Lunora",
+  "cta_p": "Mode Haid menandai hari-hari yang kamu lewatkan di bulan Ramadan dan menyimpan hitungan puasa qada yang masih tersisa, berdampingan dengan waktu salat, Al-Qur&#8217;an, dan doa. Tanpa iklan, dalam 9 bahasa.",
+  "cta_link": "Lihat Mode Haid",
+  "guide_k": "Ramadhan 2027",
+  "guide_h": "Jadwal puasa Ramadhan 2027 dan perencana qadha",
+  "guide_p": "Jadwal penting, kalender lengkap, dan perencana pribadi untuk puasa yang masih kamu utang.",
+  "foot": "Puasa Ramadhan 2027",
+  "ld_name": "Puasa Ramadhan 2027: jadwal, kalender, dan rencana qadha puasa",
+  "planner": "Perencana qadha puasa",
+  "planner_desc": "Menyebar puasa Ramadhan yang kamu utang ke hari-hari sebelum Ramadhan 2027, melewati perkiraan hari haid, dan mengekspor tanggalnya ke kalendermu."
+ }
+}

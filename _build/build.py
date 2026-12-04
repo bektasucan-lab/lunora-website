@@ -137,6 +137,8 @@ def footer(l):
     u = UI[l]; f = FEAT_PATHS
     g = lambda k: f[k].get(l, f[k]['en'])
     tc_link = ('<a href="%s">%s</a>' % (TASBIH[l], esc(TC[l]['crumb']))) if l in TASBIH else ''
+    rm_paths = globals().get('RM_PATHS', {})
+    if l in rm_paths: tc_link += '<a href="%s">%s</a>' % (rm_paths[l], (_merge(RM['en'], RM[l]) if l != 'en' else RM['en'])['foot'])
     return (('<footer class="foot"><div class="wrap foot-grid">'
             '<div class="foot-about"><a class="brand" href="%s"><img src="/img/v1/app-icon.webp" alt="" width="32" height="32"><span>Lunora</span></a><p>%s</p></div>'
             '<div><h4>%s</h4><a href="%s#features">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a>' + tc_link + '<a href="%s">%s</a></div>'
@@ -337,6 +339,10 @@ def guides_block(l):
     g = GUIDES[l]
     cards = '<a class="post" href="%s"><div class="post-txt"><span class="kicker" style="color:var(--green)">%s</span><h3>%s</h3><p>%s</p></div></a>' % (
         TASBIH[l], esc(TC[l]['crumb']), esc(g['tc']), esc(g['tcp']))
+    rm_paths = globals().get('RM_PATHS', {})
+    if l in rm_paths:
+        r = _merge(RM['en'], RM[l]) if l != 'en' else RM['en']
+        cards = '<a class="post" href="%s"><div class="post-txt"><span class="kicker" style="color:var(--gold-t)">%s</span><h3>%s</h3><p>%s</p></div></a>' % (rm_paths[l], r['guide_k'], r['guide_h'], r['guide_p']) + cards
     if l == 'en':
         for p in LIVE['blog']['en']['posts'][:6]:
             s = slug_of(p['href']); cat = POST_META[s][0]
@@ -1060,6 +1066,7 @@ def llms_txt():
         L += ['', '## %s (%s)' % (LNAME[l], l), '']
         paths = [HOME[l]] + [FEAT_PATHS[k][l] for k in FEAT_PATHS if l in FEAT_PATHS[k]]
         if l in TASBIH: paths.append(TASBIH[l])
+        if l in RM_PATHS: paths.append(RM_PATHS[l])
         if l in BLOG_PATHS: paths.append(BLOG_PATHS[l])
         paths += [ART_ALTS[es][l] for es in LART.get(l, {})]
         L += ['- [%s](%s%s)' % (page_title(p), SITE, p) for p in paths]
@@ -1085,70 +1092,121 @@ def sitemap(today):
     for s in POST_META:
         alts = ART_ALTS.get(s, {'en': '/%s.html' % s})
         for l in alts: add(alts[l], alts)
-    for extra in ['/support.html', '/privacy.html', '/terms.html', '/press.html', RM_PATH, AI_PATH]: add(extra, {'en': extra})
+    for extra in ['/support.html', '/privacy.html', '/terms.html', '/press.html', AI_PATH]: add(extra, {'en': extra})
+    for l in RM_PATHS: add(RM_PATHS[l], RM_PATHS)
     s = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n%s</urlset>\n' % ''.join(urls)
     return write('/sitemap.xml', s)
 
 # ---------------------------------------------------------------- Ramadan 2027 + planner (4 Dec)
 # OpenSEO, US, 4 Dec 2026: "ramadan 2027" 60,500 searches a month (KD 4), "when is ramadan 2027"
 # 14,800 (KD 8), "ramadan 2027 start date" 880, "can you fast on your period" 480, "ramadan
-# calendar 2027" 260. The page-one results only give dates; this one adds a women's angle and a
-# working tool (Pillars-style unique page). Dates: Umm al-Qura, 1 Ramadan 1448 = 8 Feb 2027.
+# calendar 2027" 260. Page one only gives dates; this page adds the women's angle and a working
+# tool. Dates: Umm al-Qura, 1 Ramadan 1448 = 8 Feb 2027.
+# Languages: RM['en'] below is the reference. Other languages come from overlay part files
+# (_build/content/lang/<l>/ramadan.json, key "ramadan", see _build/i18n/RAMADAN.md).
+# Placeholders: {period_guide} {period_mode} in HTML strings; {date} {n} {gap} {fit} {i} in JS strings.
 import datetime as _dt
 RM_START = _dt.date(2027, 2, 8)            # 1 Ramadan 1448 (expected)
-RM_PLAN_END = _dt.date(2027, 2, 6)         # planner stops two days before the first fast
-RM_UPDATED = '4 December 2026'
 RM_PATH = '/ramadan-2027.html'
 AI_PATH = '/ai.html'
+RM_PATHS = {'en': RM_PATH}
+PERIOD_GUIDE = {'en': '/what-to-do-during-period-in-islam.html'}   # filled from ART_ALTS at build time
 
-def _d(x, fmt='%A %-d %B'): return x.strftime(fmt)
-
-RM_FAQ = [
-    ('When does Ramadan 2027 start?', 'Ramadan 2027 is expected to begin on Monday 8 February 2027, so the first taraweeh is on the evening of Sunday 7 February. Communities that wait for a local moon sighting may begin a day later, so check with your mosque.'),
-    ('When is Eid al-Fitr 2027?', 'Eid al-Fitr is expected on Tuesday 9 March 2027. If Ramadan completes 30 days, Eid falls on Wednesday 10 March.'),
-    ('How many days until Ramadan 2027?', 'The countdown at the top of this page updates every day from your device&#8217;s date.'),
-    ('Can you fast on your period?', 'No. A woman does not fast while she is menstruating or bleeding after childbirth, and a fast doesn&#8217;t count if bleeding starts before sunset. Each missed day is made up later. Aisha said, &#8220;We were ordered to make up the fasts, and we were not ordered to make up the prayers&#8221; (Sahih Muslim 335).'),
-    ('Do I have to make up my fasts before the next Ramadan?', 'The time for making up runs until the next Ramadan; Aisha made up hers in Sha&#8217;ban, the month before it (Sahih al-Bukhari 1950). If the fasts are delayed past the next Ramadan without an excuse, the Maliki, Shafi&#8217;i and Hanbali schools add fidya, feeding one person in need for each day, on top of the make-up fast. The Hanafi school asks only for the make-up fast.'),
-    ('What if I don&#8217;t know how many fasts I owe?', 'Scholars generally advise making your best estimate and, when unsure, choosing the higher number so the debt is fully paid. The planner&#8217;s estimate (Ramadans with missed days times the usual number of days) gives you a starting point.'),
-    ('Can I pay fidya instead of making up the fasts?', 'Fidya takes the place of fasting only for someone who cannot fast now and won&#8217;t be able to later, such as the very old or the chronically ill. A period is temporary, so those days are made up by fasting.'),
-]
+RM = {'en': dict(
+    path=RM_PATH, intl='en-GB', crumb='Ramadan 2027',
+    title='Ramadan 2027: Dates, Calendar & Missed Fasts Planner | Lunora',
+    desc='Ramadan 2027 is expected to begin on Monday 8 February, with Eid al-Fitr on 9 March. Key dates, the full calendar and a free planner for making up missed fasts.',
+    pill='Updated 4 December 2026',
+    h1='Ramadan 2027: dates, calendar and a plan for missed fasts',
+    lead='Ramadan 1448 is expected to begin on Monday 8 February 2027, with the first taraweeh on the evening of Sunday 7 February. Below are the key dates, the full calendar, and a free planner that spreads the fasts you owe across the weeks before it begins.',
+    jump='Plan my missed fasts',
+    count_l='Until the first fast', day='day', days='days', began='Ramadan has begun', passed='Ramadan 2027 has passed',
+    count_rows=[['First taraweeh', 'Sun 7 Feb, evening', ''], ['First fast', 'Mon 8 Feb', ''], ['Eid al-Fitr', 'Tue 9 Mar', 'or Wed 10']],
+    count_note='Expected dates. Your mosque confirms them by moon sighting or calculation.',
+    keys_h='Key dates for Ramadan 2027',
+    keys_p='These follow the Umm al-Qura calendar and astronomical calculation. Communities that wait for a local moon sighting may move every date by a day.',
+    keys=[['Sunday 7 February', 'Night of the 1st', 'The new month begins at sunset. First taraweeh after Isha.'],
+          ['Monday 8 February', 'First fast', 'Suhoor before Fajr, then the first day of fasting.'],
+          ['Saturday 27 February', 'Last ten nights begin', 'At sunset, the night of the 21st. Laylat al-Qadr is sought in the odd nights (Sahih al-Bukhari 2017).'],
+          ['Friday 5 March', 'Night of the 27th', 'At sunset. Many spend it in prayer, though the Night of Decree may fall on any odd night.'],
+          ['Monday 8 March', 'Last fast, if 29 days', 'Tuesday 9 March if Ramadan completes 30 days.'],
+          ['Tuesday 9 March', 'Eid al-Fitr', 'Or Wednesday 10 March. Zakat al-Fitr is given before the Eid prayer.']],
+    cal_h='Ramadan 2027 calendar',
+    cal_p='Each square is one fasting day: the Ramadan date above, the Gregorian date below. The night before each day belongs to it, so the 27th night is the evening of Friday 5 March.',
+    wd=['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], mon=['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    cell='{wd} {d} {mon}', weekend=[6, 0], day1='', cal_27='27th night before', cal_30='or Eid al-Fitr', legend='The last ten days',
+    plan_h='Plan your missed fasts before Ramadan',
+    plan_p='Missed Ramadan fasts, for a period, illness or travel, are made up later, one day for each day (Quran 2:184). Enter how many you owe and how you&#8217;d like to fast. The planner lays out dates from tomorrow to Saturday 6 February 2027, two days before Ramadan.',
+    owe_l='Fasts to make up', fewer='One fewer', more='One more',
+    est_sum='Not sure how many? Estimate it', est_r='Ramadans with missed days', est_pd='Days missed in a usual Ramadan', est_go='Use this estimate',
+    pace_l='How you&#8217;d like to fast', paces=['Mondays &amp; Thursdays', 'Weekends', 'Every other day', 'Every day'],
+    skip_l='Skip my expected period days', last_l='First day of my last period', len_l='Period usually lasts (days)', cyc_l='Cycle length (days)',
+    priv='Nothing you enter leaves this device.',
+    js=dict(kicker='Your plan', finish='You can finish by {date}', sub='{n} fasts, with {gap} days to spare before Ramadan.', sub_1='1 fast, with {gap} days to spare before Ramadan.',
+            warn_k='Not enough days at this pace', warn_h='{fit} of {n} fasts fit before Ramadan', warn_p='Try a faster pace above. Fasts you can&#8217;t fit can still be made up after Eid.',
+            none='Nothing to make up. May Allah accept your fasts.', ics='Add to my calendar', copy='Copy the dates', copied='Copied',
+            ics_sum='Qada fast ({i} of {n})', ics_desc='Make-up fast. Planned with mylunora.app', ics_file='qada-fasts-before-ramadan-2027.ics'),
+    prose_h='If your period comes during Ramadan',
+    prose=['A woman does not fast while she is menstruating or bleeding after childbirth, and a fast doesn&#8217;t count if bleeding starts before sunset, even shortly before. She makes up each missed day later. Aisha said, &#8220;We were ordered to make up the fasts, and we were not ordered to make up the prayers&#8221; (<a href="https://sunnah.com/muslim:335c" rel="noopener">Sahih Muslim 335</a>).',
+           'If bleeding stops before dawn, she fasts that day. Most scholars hold that the fast is valid even if she does ghusl after Fajr has begun.',
+           'The time for making up runs until the next Ramadan. Aisha made up hers in Sha&#8217;ban, the month before it (<a href="https://sunnah.com/bukhari:1950" rel="noopener">Sahih al-Bukhari 1950</a>). If the fasts are delayed past the next Ramadan without an excuse, the Maliki, Shafi&#8217;i and Hanbali schools add fidya, feeding one person in need for each day, on top of the make-up fast; the Hanafi school asks only for the make-up fast.',
+           'The rest of Ramadan stays open on period days: dhikr, dua, charity, listening to the Quran and helping others break their fast. Whether she may recite the Quran from memory or read it on a screen differs between the schools. <a href="{period_guide}">What you can do on your period, school by school</a>.'],
+    disclaim='This page sets out common scholarly positions with their sources. It isn&#8217;t a ruling; for your own situation, ask a scholar you trust.',
+    faq_h='Questions',
+    faq=[['When does Ramadan 2027 start?', 'Ramadan 2027 is expected to begin on Monday 8 February 2027, so the first taraweeh is on the evening of Sunday 7 February. Communities that wait for a local moon sighting may begin a day later, so check with your mosque.'],
+         ['When is Eid al-Fitr 2027?', 'Eid al-Fitr is expected on Tuesday 9 March 2027. If Ramadan completes 30 days, Eid falls on Wednesday 10 March.'],
+         ['How many days until Ramadan 2027?', 'The countdown at the top of this page updates every day from your device&#8217;s date.'],
+         ['Can you fast on your period?', 'No. A woman does not fast while she is menstruating or bleeding after childbirth, and a fast doesn&#8217;t count if bleeding starts before sunset. Each missed day is made up later. Aisha said, &#8220;We were ordered to make up the fasts, and we were not ordered to make up the prayers&#8221; (Sahih Muslim 335).'],
+         ['Do I have to make up my fasts before the next Ramadan?', 'The time for making up runs until the next Ramadan; Aisha made up hers in Sha&#8217;ban, the month before it (Sahih al-Bukhari 1950). If the fasts are delayed past the next Ramadan without an excuse, the Maliki, Shafi&#8217;i and Hanbali schools add fidya, feeding one person in need for each day, on top of the make-up fast. The Hanafi school asks only for the make-up fast.'],
+         ['What if I don&#8217;t know how many fasts I owe?', 'Scholars generally advise making your best estimate and, when unsure, choosing the higher number so the debt is fully paid. The planner&#8217;s estimate (Ramadans with missed days times the usual number of days) gives you a starting point.'],
+         ['Can I pay fidya instead of making up the fasts?', 'Fidya takes the place of fasting only for someone who cannot fast now and won&#8217;t be able to later, such as the very old or the chronically ill. A period is temporary, so those days are made up by fasting.']],
+    cta_h='Keep count in Lunora',
+    cta_p='Period Mode marks the days you miss in Ramadan and keeps a running count of the fasts you still owe, next to prayer times, the Quran and duas. No ads, in 9 languages.',
+    cta_link='See Period Mode',
+    guide_k='Ramadan 2027', guide_h='Ramadan 2027 dates and a missed-fasts planner', guide_p='Key dates, the full calendar and a private planner for the fasts you owe.',
+    foot='Ramadan 2027',
+    ld_name='Ramadan 2027: dates, calendar and a plan for missed fasts', planner='Qada fast planner',
+    planner_desc='Spreads the Ramadan fasts you owe across the days before Ramadan 2027, skips expected period days, and exports the dates to your calendar.')}
+RM_KEYS_ICONS = ['moon-stars', 'timer', 'sparkle', 'star-fill', 'check-circle', 'heart']
 
 RM_JS = r"""<script>
 (function(){
-var START=new Date(2027,1,8),END=new Date(2027,1,6),DAY=864e5;
+var START=new Date(2027,1,8),END=new Date(2027,1,6),DAY=864e5,root=document.getElementById('qp'),L=JSON.parse(document.getElementById('rm').dataset.l);
 function mid(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
 function add(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+var nf=new Intl.NumberFormat(L.intl);function N(x){return nf.format(x)}
+function T(s,o){return s.replace(/\{(\w+)\}/g,function(m,k){return o[k]!=null?o[k]:m})}
 var today=mid(new Date()),left=Math.round((START-today)/DAY),n=document.getElementById('rm-days'),w=document.getElementById('rm-days-w');
-if(n){if(left>0){n.textContent=left;w.textContent=left==1?'day':'days'}else{n.textContent='0';w.textContent='days';var c=document.getElementById('rm-count-l');if(c)c.textContent=left>-30?'Ramadan has begun':'Ramadan 2027 has passed'}}
-var root=document.getElementById('qp');if(!root)return;
+if(n){if(left>0){n.textContent=N(left);w.textContent=left==1?L.day:L.days}else{n.textContent=N(0);w.textContent=L.days;var c=document.getElementById('rm-count-l');if(c)c.textContent=left>-30?L.began:L.passed}}
+if(!root)return;
 var q=function(s){return root.querySelector(s)},owe=q('#qp-owe'),pace='mt',out=q('.qp-out'),K='lunora.qp';
-var fmt=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'}),fmtL=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),fmtM=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric'});
+var fmt=new Intl.DateTimeFormat(L.intl,{weekday:'short',day:'numeric',month:'short'}),fmtL=new Intl.DateTimeFormat(L.intl,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),fmtM=new Intl.DateTimeFormat(L.intl,{month:'long',year:'numeric'});
 function num(el,lo,hi,def){var v=parseInt(el.value,10);if(isNaN(v))v=def;return Math.max(lo,Math.min(hi,v))}
 function load(){try{var s=JSON.parse(localStorage.getItem(K)||'{}');if(s.owe)owe.value=s.owe;if(s.pace)pace=s.pace;if(s.last)q('#qp-last').value=s.last;if(s.len)q('#qp-len').value=s.len;if(s.cyc)q('#qp-cyc').value=s.cyc;if(s.skip){q('#qp-skip').checked=true;q('.qp-period').hidden=false}}catch(e){}}
 function save(){try{localStorage.setItem(K,JSON.stringify({owe:owe.value,pace:pace,last:q('#qp-last').value,len:q('#qp-len').value,cyc:q('#qp-cyc').value,skip:q('#qp-skip').checked}))}catch(e){}}
 function periodDays(){var set={};if(!q('#qp-skip').checked)return set;var v=q('#qp-last').value;if(!v)return set;var p=v.split('-'),s=new Date(+p[0],+p[1]-1,+p[2]),len=num(q('#qp-len'),1,15,6),cyc=num(q('#qp-cyc'),15,60,28);
 for(var k=0;k<40;k++){var b=add(s,k*cyc);if(b>END)break;for(var i=0;i<len;i++){set[add(b,i).getTime()]=1}}return set}
 function plan(){var need=num(owe,0,400,7),skip=periodDays(),d=add(today,1),list=[],i=0;
-while(d<=END&&list.length<need){var wd=d.getDay(),ok=pace=='all'||(pace=='mt'&&(wd==1||wd==4))||(pace=='we'&&(wd==0||wd==6))||(pace=='alt'&&i%2==0);
+while(d<=END&&list.length<need){var wd=d.getDay(),ok=pace=='all'||(pace=='mt'&&(wd==1||wd==4))||(pace=='we'&&L.we.indexOf(wd)>=0)||(pace=='alt'&&i%2==0);
 if(pace=='alt'&&skip[d.getTime()]){d=add(d,1);continue}
 if(ok&&!skip[d.getTime()])list.push(new Date(d));i++;d=add(d,1)}
 return{need:need,list:list}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function draw(){save();var r=plan(),h='';
-if(!r.need){out.innerHTML='<p class="qp-head">Nothing to make up. May Allah accept your fasts.</p>';return}
+if(!r.need){out.innerHTML='<p class="qp-head">'+L.none+'</p>';return}
 if(r.list.length>=r.need){var last=r.list[r.list.length-1],gap=Math.round((START-last)/DAY);
-h+='<p class="qp-kicker">Your plan</p><p class="qp-head">You can finish by '+esc(fmtL.format(last))+'</p><p class="qp-sub">'+r.need+' fast'+(r.need>1?'s':'')+', with '+gap+' day'+(gap>1?'s':'')+' to spare before Ramadan.</p>'}
-else{h+='<p class="qp-kicker warn">Not enough days at this pace</p><p class="qp-head">'+r.list.length+' of '+r.need+' fasts fit before Ramadan</p><p class="qp-sub">Try a faster pace above. Fasts you can&#8217;t fit can still be made up after Eid.</p>'}
+h+='<p class="qp-kicker">'+L.kicker+'</p><p class="qp-head">'+T(L.finish,{date:esc(fmtL.format(last))})+'</p><p class="qp-sub">'+T(r.need==1&&L.sub_1?L.sub_1:L.sub,{n:N(r.need),gap:N(gap)})+'</p>'}
+else{h+='<p class="qp-kicker warn">'+L.warn_k+'</p><p class="qp-head">'+T(L.warn_h,{fit:N(r.list.length),n:N(r.need)})+'</p><p class="qp-sub">'+L.warn_p+'</p>'}
 var by={};r.list.forEach(function(d){var m=fmtM.format(d);(by[m]=by[m]||[]).push(d)});
-h+='<div class="qp-months">';for(var m in by){h+='<div><h4>'+esc(m)+' <small>'+by[m].length+'</small></h4><ul>'+by[m].map(function(d){return'<li>'+esc(fmt.format(d))+'</li>'}).join('')+'</ul></div>'}h+='</div>';
-if(r.list.length)h+='<div class="qp-acts"><button type="button" class="qp-btn" data-a="ics">Add to my calendar</button><button type="button" class="qp-btn light" data-a="copy">Copy the dates</button></div>';
+h+='<div class="qp-months">';for(var m in by){h+='<div><h4>'+esc(m)+' <small>'+N(by[m].length)+'</small></h4><ul>'+by[m].map(function(d){return'<li>'+esc(fmt.format(d))+'</li>'}).join('')+'</ul></div>'}h+='</div>';
+if(r.list.length)h+='<div class="qp-acts"><button type="button" class="qp-btn" data-a="ics">'+L.ics+'</button><button type="button" class="qp-btn light" data-a="copy">'+L.copy+'</button></div>';
 out.innerHTML=h;out.dataset.dates=r.list.map(function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}).join(',')}
-function ics(){var ds=(out.dataset.dates||'').split(',').filter(Boolean),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lunora//Qada planner//EN','CALSCALE:GREGORIAN'];
-ds.forEach(function(s,i){var a=s.replace(/-/g,''),p=s.split('-'),n=new Date(+p[0],+p[1]-1,+p[2]+1),b=n.getFullYear()+('0'+(n.getMonth()+1)).slice(-2)+('0'+n.getDate()).slice(-2);
-L.push('BEGIN:VEVENT','UID:qada-'+a+'-'+i+'@mylunora.app','DTSTAMP:'+a+'T000000Z','DTSTART;VALUE=DATE:'+a,'DTEND;VALUE=DATE:'+b,'SUMMARY:Qada fast ('+(i+1)+' of '+ds.length+')','DESCRIPTION:Make-up fast. Planned with mylunora.app/ramadan-2027','END:VEVENT')});
-L.push('END:VCALENDAR');var u=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='qada-fasts-before-ramadan-2027.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
-out.addEventListener('click',function(e){var b=e.target.closest('.qp-btn');if(!b)return;if(b.dataset.a=='ics')ics();else{var t=[].map.call(out.querySelectorAll('li'),function(x){return x.textContent}).join('\n');if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy the dates'},1800)})}});
-root.querySelectorAll('.qp-step').forEach(function(b){b.addEventListener('click',function(){owe.value=num(owe,0,400,7)+(+b.dataset.d);if(+owe.value<0)owe.value=0;draw()})});
+function ics(){var ds=(out.dataset.dates||'').split(',').filter(Boolean),L2=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lunora//Qada planner//EN','CALSCALE:GREGORIAN'];
+ds.forEach(function(s,i){var a=s.replace(/-/g,''),p=s.split('-'),nx=new Date(+p[0],+p[1]-1,+p[2]+1),b=nx.getFullYear()+('0'+(nx.getMonth()+1)).slice(-2)+('0'+nx.getDate()).slice(-2);
+L2.push('BEGIN:VEVENT','UID:qada-'+a+'-'+i+'@mylunora.app','DTSTAMP:'+a+'T000000Z','DTSTART;VALUE=DATE:'+a,'DTEND;VALUE=DATE:'+b,'SUMMARY:'+T(L.ics_sum,{i:i+1,n:ds.length}),'DESCRIPTION:'+L.ics_desc,'END:VEVENT')});
+L2.push('END:VCALENDAR');var u=URL.createObjectURL(new Blob([L2.join('\r\n')],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download=L.ics_file;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
+out.addEventListener('click',function(e){var b=e.target.closest('.qp-btn');if(!b)return;if(b.dataset.a=='ics')ics();else{var t=[].map.call(out.querySelectorAll('li'),function(x){return x.textContent}).join('\n');if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent=L.copied;setTimeout(function(){b.textContent=L.copy},1800)})}});
+root.querySelectorAll('.qp-step').forEach(function(b){b.addEventListener('click',function(){owe.value=Math.max(0,num(owe,0,400,7)+(+b.dataset.d));draw()})});
 root.querySelectorAll('.qp-pace button').forEach(function(b){b.addEventListener('click',function(){pace=b.dataset.p;root.querySelectorAll('.qp-pace button').forEach(function(x){x.setAttribute('aria-pressed',x==b?'true':'false')});draw()})});
 q('#qp-est-go').addEventListener('click',function(){owe.value=num(q('#qp-r'),0,60,1)*num(q('#qp-pd'),0,15,6);q('#qp-est').open=false;draw();owe.focus()});
 q('#qp-skip').addEventListener('change',function(){q('.qp-period').hidden=!this.checked;draw()});
@@ -1156,96 +1214,95 @@ q('#qp-skip').addEventListener('change',function(){q('.qp-period').hidden=!this.
 load();root.querySelectorAll('.qp-pace button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.p==pace?'true':'false')});draw()})();
 </script>"""
 
-def ramadan_page():
-    l = 'en'; u = UI[l]; canon = SITE + RM_PATH
-    title = 'Ramadan 2027: Dates, Calendar & Missed Fasts Planner | Lunora'
-    desc = 'Ramadan 2027 is expected to begin on Monday 8 February, with Eid al-Fitr on 9 March. Key dates, the full calendar and a free planner for making up missed fasts.'
-    apple = [APPLE % ('web-ramadan27-en-%d' % i) for i in (1, 2)]
-    play = [PLAY % ('ramadan27_en_%d' % i) for i in (1, 2)]
-    tags = ['<meta name="description" content="%s">' % att(desc), '<link rel="canonical" href="%s">' % canon,
-            '<link rel="alternate" hreflang="en" href="%s">' % canon, '<link rel="alternate" hreflang="x-default" href="%s">' % canon,
-            '<meta property="og:title" content="%s">' % att(title), '<meta property="og:description" content="%s">' % att(desc),
-            '<meta property="og:url" content="%s">' % canon, '<meta property="og:image" content="%s/press/lunora-05-period-mode.jpg">' % SITE,
-            '<meta property="og:type" content="article">', '<meta property="og:site_name" content="Lunora">', '<meta property="og:locale" content="en_US">',
-            '<meta name="twitter:card" content="summary_large_image">']
-    faq_items = [{'q': q, 'a': a} for q, a in RM_FAQ]
+def _digits(l, s):
+    dg = DIGITS.get(l)
+    return ''.join(dg[int(ch)] if (dg and ch.isdigit() and ch.isascii()) else ch for ch in str(s))
+
+def _rm_fill(l, s):
+    pg = PERIOD_GUIDE.get(l) or ART_ALTS.get('what-to-do-during-period-in-islam', {}).get(l) or PERIOD_GUIDE['en']
+    return s.replace('{period_guide}', pg).replace('{period_mode}', FEAT_PATHS['period'].get(l, FEAT_PATHS['period']['en']))
+
+def ramadan_page(l):
+    t = _merge(RM['en'], RM[l]) if l != 'en' else RM['en']
+    u = UI[l]; path = RM_PATHS[l]; canon = SITE + path
+    apple = [APPLE % ('web-ramadan27-%s-%d' % (l, i)) for i in (1, 2)]
+    play = [PLAY % ('ramadan27_%s_%d' % (l, i)) for i in (1, 2)]
+    tags = ['<meta name="description" content="%s">' % att(t['desc']), '<link rel="canonical" href="%s">' % canon]
+    tags += ['<link rel="alternate" hreflang="%s" href="%s%s">' % (x, SITE, RM_PATHS[x]) for x in LANGS if x in RM_PATHS]
+    tags += ['<link rel="alternate" hreflang="x-default" href="%s%s">' % (SITE, RM_PATHS['en']),
+             '<meta property="og:title" content="%s">' % att(t['title']), '<meta property="og:description" content="%s">' % att(t['desc']),
+             '<meta property="og:url" content="%s">' % canon, '<meta property="og:image" content="%s/press/lunora-05-period-mode.jpg">' % SITE,
+             '<meta property="og:type" content="article">', '<meta property="og:site_name" content="Lunora">', '<meta property="og:locale" content="%s">' % OGLOC.get(l, 'en_US'),
+             '<meta name="twitter:card" content="summary_large_image">']
+    faq_items = [{'q': q, 'a': _rm_fill(l, a)} for q, a in t['faq']]
     page_ld = json.dumps({'@context': 'https://schema.org', '@graph': [
-        {'@type': 'WebPage', '@id': canon, 'url': canon, 'name': 'Ramadan 2027: dates, calendar and a plan for missed fasts', 'description': desc,
-         'inLanguage': 'en', 'dateModified': '2026-12-04', 'publisher': {'@type': 'Organization', 'name': 'Studio Lunora', 'url': SITE + '/'}},
-        {'@type': 'WebApplication', 'name': 'Qada fast planner', 'url': canon + '#planner', 'applicationCategory': 'LifestyleApplication', 'operatingSystem': 'Any',
-         'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'description': 'Spreads the Ramadan fasts you owe across the days before Ramadan 2027, skips expected period days, and exports the dates to your calendar.'},
-        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': u['home'], 'item': SITE + '/'},
-                                                        {'@type': 'ListItem', 'position': 2, 'name': 'Ramadan 2027', 'item': canon}]}]}, ensure_ascii=False, indent=1)
+        {'@type': 'WebPage', '@id': canon, 'url': canon, 'name': H.unescape(t['ld_name']), 'description': H.unescape(t['desc']),
+         'inLanguage': l, 'dateModified': '2026-12-04', 'publisher': {'@type': 'Organization', 'name': 'Studio Lunora', 'url': SITE + '/'}},
+        {'@type': 'WebApplication', 'name': H.unescape(t['planner']), 'url': canon + '#planner', 'applicationCategory': 'LifestyleApplication', 'operatingSystem': 'Any', 'inLanguage': l,
+         'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'description': H.unescape(t['planner_desc'])},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': u['home'], 'item': SITE + HOME[l]},
+                                                        {'@type': 'ListItem', 'position': 2, 'name': H.unescape(t['crumb']), 'item': canon}]}]}, ensure_ascii=False, indent=1)
     left = (RM_START - _dt.date(2026, 12, 4)).days
-    count = ('<div class="rm-count"><p class="rm-count-l" id="rm-count-l">Until the first fast</p>'
-             '<p class="rm-count-n"><b id="rm-days">%d</b> <span id="rm-days-w">days</span></p>'
-             '<dl class="rm-key"><div><dt>First taraweeh</dt><dd>Sun 7 Feb, evening</dd></div><div><dt>First fast</dt><dd>Mon 8 Feb</dd></div>'
-             '<div><dt>Eid al-Fitr</dt><dd>Tue 9 Mar <small>or Wed 10</small></dd></div></dl>'
-             '<p class="rm-count-note">%sExpected dates. Your mosque confirms them by moon sighting or calculation.</p></div>') % (left, ic('moon-stars'))
-    crumbs = '<li><a href="/">%s</a></li><li aria-current="page">Ramadan 2027</li>' % esc(u['home'])
+    rows = ''.join('<div><dt>%s</dt><dd>%s%s</dd></div>' % (a, b, (' <small>%s</small>' % c) if c else '') for a, b, c in t['count_rows'])
+    jsl = dict(t['js']); jsl.update(intl=t['intl'], we=t['weekend'], day=t['day'], days=t['days'], began=t['began'], passed=t['passed'])
+    count = ('<div class="rm-count" id="rm" data-l="%s"><p class="rm-count-l" id="rm-count-l">%s</p>'
+             '<p class="rm-count-n"><b id="rm-days">%s</b> <span id="rm-days-w">%s</span></p>'
+             '<dl class="rm-key">%s</dl><p class="rm-count-note">%s%s</p></div>') % (
+        att(json.dumps(jsl, ensure_ascii=False)), t['count_l'], _digits(l, left), t['days'], rows, ic('moon-stars'), t['count_note'])
+    crumbs = '<li><a href="%s">%s</a></li><li aria-current="page">%s</li>' % (HOME[l], esc(u['home']), t['crumb'])
     hero = ('<section class="phero rm-hero"><img class="bg" src="%s" alt="" style="--pos:70%% 50%%"><div class="phero-wash"></div>'
-            '<div class="wrap phero-grid"><div class="phero-txt"><ol class="crumbs">%s</ol><span class="pill green">Updated %s</span>'
-            '<h1>Ramadan 2027: dates, calendar and a plan for missed fasts</h1>'
-            '<p class="lead">Ramadan 1448 is expected to begin on Monday 8 February 2027, with the first taraweeh on the evening of Sunday 7 February. '
-            'Below are the key dates, the full calendar, and a free planner that spreads the fasts you owe across the weeks before it begins.</p>'
-            '<p class="rm-jump"><a class="link-more" href="#planner">Plan my missed fasts %s</a></p></div>'
-            '<div class="phero-vis">%s</div></div></section>') % (img('namaz-bg'), crumbs, RM_UPDATED, ic('arrow-right-bold'), count)
-    keyd = [('moon-stars', 'Sunday 7 February', 'Night of the 1st', 'The new month begins at sunset. First taraweeh after Isha.'),
-            ('timer', 'Monday 8 February', 'First fast', 'Suhoor before Fajr, then the first day of fasting.'),
-            ('sparkle', 'Saturday 27 February', 'Last ten nights begin', 'At sunset, the night of the 21st. Laylat al-Qadr is sought in the odd nights (Sahih al-Bukhari 2017).'),
-            ('star-fill', 'Friday 5 March', 'Night of the 27th', 'At sunset. Many spend it in prayer, though the Night of Decree may fall on any odd night.'),
-            ('check-circle', 'Monday 8 March', 'Last fast, if 29 days', 'Tuesday 9 March if Ramadan completes 30 days.'),
-            ('heart', 'Tuesday 9 March', 'Eid al-Fitr', 'Or Wednesday 10 March. Zakat al-Fitr is given before the Eid prayer.')]
-    facts = ''.join('<div class="fact">%s<p class="rm-date">%s</p><h3>%s</h3><p>%s</p></div>' % (ic(i), esc(d), esc(h), esc(p)) for i, d, h, p in keyd)
-    s_keys = ('<section class="sec rm-keys"><div class="wrap"><div class="head"><h2>Key dates for Ramadan 2027</h2>'
-              '<p>These follow the Umm al-Qura calendar and astronomical calculation. Communities that wait for a local moon sighting may move every date by a day.</p></div>'
-              '<div class="facts">%s</div></div></section>') % facts
+            '<div class="wrap phero-grid"><div class="phero-txt"><ol class="crumbs">%s</ol><span class="pill green">%s</span>'
+            '<h1>%s</h1><p class="lead">%s</p><p class="rm-jump"><a class="link-more" href="#planner">%s %s</a></p></div>'
+            '<div class="phero-vis">%s</div></div></section>') % (img('namaz-bg'), crumbs, t['pill'], t['h1'], t['lead'], t['jump'], ic('arrow-right-bold'), count)
+    facts = ''.join('<div class="fact">%s<p class="rm-date">%s</p><h3>%s</h3><p>%s</p></div>' % (ic(RM_KEYS_ICONS[k]), d, h, p) for k, (d, h, p) in enumerate(t['keys']))
+    s_keys = ('<section class="sec rm-keys"><div class="wrap"><div class="head"><h2>%s</h2><p>%s</p></div><div class="facts">%s</div></div></section>') % (t['keys_h'], t['keys_p'], facts)
     cells = []
     for i in range(30):
         d = RM_START + _dt.timedelta(days=i); n = i + 1
-        cls = ' class="ten"' if n >= 21 else ''
-        extra = '<small>or Eid al-Fitr</small>' if n == 30 else ('<small>27th night before</small>' if n == 27 else '')
-        cells.append('<li%s><b>%d</b><span>%s</span>%s</li>' % (cls, n, d.strftime('%a %-d %b'), extra))
-    s_cal = ('<section class="sec rm-cal-sec" style="padding-top:0"><div class="wrap"><div class="head"><h2>Ramadan 2027 calendar</h2>'
-             '<p>Each square is one fasting day: the Ramadan date above, the Gregorian date below. The night before each day belongs to it, so the 27th night is the evening of Friday 5 March.</p></div>'
-             '<ol class="rm-cal">%s</ol><p class="rm-legend"><span class="sw"></span>The last ten days</p></div></section>') % ''.join(cells)
-    owe_ctl = ('<div class="qp-row"><label for="qp-owe">Fasts to make up</label>'
-               '<div class="qp-num"><button type="button" class="qp-step" data-d="-1" aria-label="One fewer">&#8722;</button>'
+        cell = t['cell'].format(wd=t['wd'][d.weekday()], d=(t['day1'] if d.day == 1 and t['day1'] else _digits(l, d.day)), mon=t['mon'][d.month - 1])
+        extra = '<small>%s</small>' % t['cal_30'] if n == 30 else ('<small>%s</small>' % t['cal_27'] if n == 27 else '')
+        cells.append('<li%s><b>%s</b><span>%s</span>%s</li>' % (' class="ten"' if n >= 21 else '', _digits(l, n), cell, extra))
+    s_cal = ('<section class="sec rm-cal-sec" style="padding-top:0"><div class="wrap"><div class="head"><h2>%s</h2><p>%s</p></div>'
+             '<ol class="rm-cal">%s</ol><p class="rm-legend"><span class="sw"></span>%s</p></div></section>') % (t['cal_h'], t['cal_p'], ''.join(cells), t['legend'])
+    owe_ctl = ('<div class="qp-row"><label for="qp-owe">%s</label>'
+               '<div class="qp-num"><button type="button" class="qp-step" data-d="-1" aria-label="%s">&#8722;</button>'
                '<input id="qp-owe" type="number" inputmode="numeric" min="0" max="400" value="7">'
-               '<button type="button" class="qp-step" data-d="1" aria-label="One more">+</button></div></div>'
-               '<details class="qp-est" id="qp-est"><summary>Not sure how many? Estimate it</summary><div class="qp-grid">'
-               '<label>Ramadans with missed days<input id="qp-r" type="number" inputmode="numeric" min="0" max="60" value="1"></label>'
-               '<label>Days missed in a usual Ramadan<input id="qp-pd" type="number" inputmode="numeric" min="0" max="15" value="6"></label></div>'
-               '<button type="button" class="qp-btn light" id="qp-est-go">Use this estimate</button></details>')
-    pace = ('<div class="qp-row qp-col"><span class="qp-lbl" id="qp-pace-l">How you&#8217;d like to fast</span><div class="qp-pace filters" role="group" aria-labelledby="qp-pace-l">'
-            '<button type="button" data-p="mt" aria-pressed="true">Mondays &amp; Thursdays</button><button type="button" data-p="we" aria-pressed="false">Weekends</button>'
-            '<button type="button" data-p="alt" aria-pressed="false">Every other day</button><button type="button" data-p="all" aria-pressed="false">Every day</button></div></div>')
-    per = ('<div class="qp-row qp-col"><label class="qp-check"><input type="checkbox" id="qp-skip"> Skip my expected period days</label>'
-           '<div class="qp-period qp-grid" hidden><label>First day of my last period<input id="qp-last" type="date"></label>'
-           '<label>Period usually lasts (days)<input id="qp-len" type="number" inputmode="numeric" min="1" max="15" value="6"></label>'
-           '<label>Cycle length (days)<input id="qp-cyc" type="number" inputmode="numeric" min="15" max="60" value="28"></label></div></div>')
-    tool = ('<div class="qp" id="qp"><div class="qp-in">%s%s%s<p class="qp-priv">%sNothing you enter leaves this device.</p></div>'
-            '<div class="qp-out" aria-live="polite"></div></div>') % (owe_ctl, pace, per, ic('lock-simple'))
-    s_plan = ('<section class="sec rm-plan" id="planner"><div class="wrap"><div class="head"><h2>Plan your missed fasts before Ramadan</h2>'
-              '<p>Missed Ramadan fasts, for a period, illness or travel, are made up later, one day for each day (Quran 2:184). Enter how many you owe and how you&#8217;d like to fast. '
-              'The planner lays out dates from tomorrow to Saturday 6 February 2027, two days before Ramadan.</p></div>%s</div></section>') % tool
-    prose = ('<section class="sec" style="padding-top:0"><div class="wrap prose-narrow"><div class="head"><h2>If your period comes during Ramadan</h2></div>'
-             '<p class="tc-src">A woman does not fast while she is menstruating or bleeding after childbirth, and a fast doesn&#8217;t count if bleeding starts before sunset, even shortly before. She makes up each missed day later. '
-             'Aisha said, &#8220;We were ordered to make up the fasts, and we were not ordered to make up the prayers&#8221; (<a href="https://sunnah.com/muslim:335a" rel="noopener">Sahih Muslim 335</a>).</p>'
-             '<p class="tc-src">If bleeding stops before dawn, she fasts that day. Most scholars hold that the fast is valid even if she does ghusl after Fajr has begun.</p>'
-             '<p class="tc-src">The time for making up runs until the next Ramadan. Aisha made up hers in Sha&#8217;ban, the month before it (<a href="https://sunnah.com/bukhari:1950" rel="noopener">Sahih al-Bukhari 1950</a>). '
-             'If the fasts are delayed past the next Ramadan without an excuse, the Maliki, Shafi&#8217;i and Hanbali schools add fidya, feeding one person in need for each day, on top of the make-up fast; the Hanafi school asks only for the make-up fast.</p>'
-             '<p class="tc-src">The rest of Ramadan stays open on period days: dhikr, dua, charity, listening to the Quran and helping others break their fast. '
-             'Whether she may recite the Quran from memory or read it on a screen differs between the schools. <a href="/what-to-do-during-period-in-islam.html">What you can do on your period, school by school</a>.</p>'
-             '<div class="disclaim">%s<span>This page sets out common scholarly positions with their sources. It isn&#8217;t a ruling; for your own situation, ask a scholar you trust.</span></div></div></section>') % ic('info')
-    s_faq = '<section class="sec" id="faq" style="padding-top:0"><div class="wrap"><div class="head"><h2>Questions</h2></div>%s</div></section>' % faq_block(faq_items)
-    s_dl = ('<section class="sec" id="download" style="padding-top:0"><div class="wrap"><div class="cta"><h2>Keep count in Lunora</h2>'
-            '<p>Period Mode marks the days you miss in Ramadan and keeps a running count of the fasts you still owe, next to prayer times, the Quran and duas. No ads, in 9 languages.</p>%s'
-            '<a class="link-more" href="%s" style="color:#fff;border-color:rgba(255,255,255,.6);margin-top:18px">See Period Mode %s</a></div></div></section>') % (
-        store_btns(l, apple[1], play[1], light=True), FEAT_PATHS['period']['en'], ic('arrow-right-bold'))
+               '<button type="button" class="qp-step" data-d="1" aria-label="%s">+</button></div></div>'
+               '<details class="qp-est" id="qp-est"><summary>%s</summary><div class="qp-grid">'
+               '<label>%s<input id="qp-r" type="number" inputmode="numeric" min="0" max="60" value="1"></label>'
+               '<label>%s<input id="qp-pd" type="number" inputmode="numeric" min="0" max="15" value="6"></label></div>'
+               '<button type="button" class="qp-btn light" id="qp-est-go">%s</button></details>') % (
+        t['owe_l'], att(t['fewer']), att(t['more']), t['est_sum'], t['est_r'], t['est_pd'], t['est_go'])
+    pace = ('<div class="qp-row qp-col"><span class="qp-lbl" id="qp-pace-l">%s</span><div class="qp-pace filters" role="group" aria-labelledby="qp-pace-l">%s</div></div>') % (
+        t['pace_l'], ''.join('<button type="button" data-p="%s" aria-pressed="%s">%s</button>' % (k, 'true' if k == 'mt' else 'false', lbl) for k, lbl in zip(['mt', 'we', 'alt', 'all'], t['paces'])))
+    per = ('<div class="qp-row qp-col"><label class="qp-check"><input type="checkbox" id="qp-skip"> %s</label>'
+           '<div class="qp-period qp-grid" hidden><label>%s<input id="qp-last" type="date"></label>'
+           '<label>%s<input id="qp-len" type="number" inputmode="numeric" min="1" max="15" value="6"></label>'
+           '<label>%s<input id="qp-cyc" type="number" inputmode="numeric" min="15" max="60" value="28"></label></div></div>') % (t['skip_l'], t['last_l'], t['len_l'], t['cyc_l'])
+    tool = ('<div class="qp" id="qp"><div class="qp-in">%s%s%s<p class="qp-priv">%s%s</p></div><div class="qp-out" aria-live="polite"></div></div>') % (owe_ctl, pace, per, ic('lock-simple'), t['priv'])
+    s_plan = ('<section class="sec rm-plan" id="planner"><div class="wrap"><div class="head"><h2>%s</h2><p>%s</p></div>%s</div></section>') % (t['plan_h'], t['plan_p'], tool)
+    prose = ('<section class="sec" style="padding-top:0"><div class="wrap prose-narrow"><div class="head"><h2>%s</h2></div>%s'
+             '<div class="disclaim">%s<span>%s</span></div></div></section>') % (t['prose_h'], ''.join('<p class="tc-src">%s</p>' % _rm_fill(l, p) for p in t['prose']), ic('info'), t['disclaim'])
+    s_faq = '<section class="sec" id="faq" style="padding-top:0"><div class="wrap"><div class="head"><h2>%s</h2></div>%s</div></section>' % (t['faq_h'], faq_block(faq_items))
+    s_dl = ('<section class="sec" id="download" style="padding-top:0"><div class="wrap"><div class="cta"><h2>%s</h2><p>%s</p>%s'
+            '<a class="link-more" href="%s" style="color:#fff;border-color:rgba(255,255,255,.6);margin-top:18px">%s %s</a></div></div></section>') % (
+        t['cta_h'], t['cta_p'], store_btns(l, apple[1], play[1], light=True), FEAT_PATHS['period'].get(l, FEAT_PATHS['period']['en']), t['cta_link'], ic('arrow-right-bold'))
     body = hero + s_keys + s_cal + s_plan + prose + s_faq + s_dl + RM_JS
-    hh = head(l, title, tags, [page_ld, faq_jsonld(faq_items)])
-    return write(RM_PATH, page(l, hh, body, '', {'en': RM_PATH}))
+    hh = head(l, t['title'], tags, [page_ld, faq_jsonld(faq_items)])
+    return write(path, page(l, hh, body, '', RM_PATHS))
+
+def _load_rm_overlays():
+    """Reads "ramadan" from the language part files (same files load_overlays() reads)."""
+    import glob
+    only = os.environ.get('LUNORA_LANG')
+    for f in sorted(glob.glob(os.path.join(B, 'content', 'lang', '*', '*.json'))):
+        if only and os.path.relpath(f, os.path.join(B, 'content', 'lang')).split(os.sep)[0] != only: continue
+        o = json.load(open(f))
+        if 'ramadan' not in o: continue
+        l = o['lang']; r = dict(o['ramadan'])
+        RM[l] = _merge(RM.get(l, {}), r)
+        if 'path' in r: RM_PATHS[l] = r['path']
+_load_rm_overlays()
 
 # ---------------------------------------------------------------- facts page for AI assistants (4 Dec)
 # Like thepillarsapp.com/ai: one dated page of plain facts that assistants can quote. Keep it in
@@ -1343,7 +1400,7 @@ if __name__ == '__main__':
     # privacy.html is kept by hand since 26 Nov (2.0.9 policy); live.json holds the old text.
     out += [simple_page(k) for k in ['support', 'terms']]
     out.append(press_page())
-    out += [ramadan_page(), ai_page()]
+    out += [ramadan_page(l) for l in RM_PATHS] + [ai_page()]
     out += [retired_page(s, r['to']) for s, r in LIVE.get('retired', {}).items()]
     out.append(sitemap(datetime.date.today().isoformat()))
     out.append(llms_txt())

@@ -1,0 +1,190 @@
+{
+ "lang": "de",
+ "ramadan": {
+  "path": "/de/ramadan-2027.html",
+  "intl": "de-DE",
+  "crumb": "Ramadan 2027",
+  "title": "Ramadan 2027: Beginn, Kalender & Fasten nachholen | Lunora",
+  "desc": "Wann ist Ramadan 2027? Voraussichtlich ab Montag, 8. Februar, Eid al-Fitr am 9. März. Alle Termine, der Kalender und ein Planer, um versäumte Fastentage nachzuholen.",
+  "pill": "Aktualisiert am 4. Dezember 2026",
+  "h1": "Ramadan 2027: Termine, Kalender und ein Plan für nachzuholende Fastentage",
+  "lead": "Ramadan 2027 (1448 nach der Hidschra) beginnt voraussichtlich am Montag, 8. Februar 2027; das erste Tarawih-Gebet ist am Sonntagabend, 7. Februar. Hier findest du die wichtigsten Termine, den ganzen Kalender und einen Planer, der die Fastentage, die du noch schuldest, auf die Wochen vor dem Ramadan verteilt.",
+  "jump": "Meine Fastentage planen",
+  "count_l": "Bis zum ersten Fastentag",
+  "day": "Tag",
+  "days": "Tage",
+  "began": "Der Ramadan hat begonnen",
+  "passed": "Ramadan 2027 ist vorbei",
+  "count_rows": [
+   [
+    "Erstes Tarawih",
+    "So, 7. Feb., abends",
+    ""
+   ],
+   [
+    "Erster Fastentag",
+    "Mo, 8. Feb.",
+    ""
+   ],
+   [
+    "Eid al-Fitr",
+    "Di, 9. März",
+    "oder Mi, 10."
+   ]
+  ],
+  "count_note": "Voraussichtliche Termine. Deine Moschee gibt sie per Mondsichtung oder Berechnung bekannt.",
+  "keys_h": "Die wichtigsten Termine im Ramadan 2027",
+  "keys_p": "Die Termine folgen dem Umm-al-Qura-Kalender und der astronomischen Berechnung. Gemeinden, die auf die Mondsichtung vor Ort warten, können jeden Termin um einen Tag verschieben; den genauen Beginn erfährst du in deiner Moschee.",
+  "keys": [
+   [
+    "Sonntag, 7. Februar",
+    "Nacht des 1. Ramadan",
+    "Mit dem Sonnenuntergang beginnt der neue Monat. Erstes Tarawih nach dem Isha-Gebet."
+   ],
+   [
+    "Montag, 8. Februar",
+    "Erster Fastentag",
+    "Sahur vor dem Fajr, dann der erste Tag des Fastens."
+   ],
+   [
+    "Samstag, 27. Februar",
+    "Die letzten zehn Nächte beginnen",
+    "Mit Sonnenuntergang beginnt die Nacht des 21. Die Nacht der Bestimmung (Laylat al-Qadr) sucht man in den ungeraden Nächten (Sahih al-Bukhari 2017)."
+   ],
+   [
+    "Freitag, 5. März",
+    "Nacht des 27.",
+    "Ab Sonnenuntergang. Viele verbringen sie im Gebet, auch wenn die Nacht der Bestimmung auf jede ungerade Nacht fallen kann."
+   ],
+   [
+    "Montag, 8. März",
+    "Letzter Fastentag bei 29 Tagen",
+    "Dienstag, 9. März, wenn der Ramadan 30 Tage dauert."
+   ],
+   [
+    "Dienstag, 9. März",
+    "Eid al-Fitr",
+    "Oder Mittwoch, 10. März. Die Zakat al-Fitr wird vor dem Festgebet gegeben."
+   ]
+  ],
+  "cal_h": "Ramadan-Kalender 2027",
+  "cal_p": "Jedes Feld ist ein Fastentag: oben das Datum im Ramadan, darunter das Datum im gregorianischen Kalender. Die Nacht davor gehört zum jeweiligen Tag; die 27. Nacht beginnt also am Freitagabend, 5. März.",
+  "wd": [
+   "Mo",
+   "Di",
+   "Mi",
+   "Do",
+   "Fr",
+   "Sa",
+   "So"
+  ],
+  "mon": [
+   "Jan",
+   "Feb",
+   "März",
+   "Apr",
+   "Mai",
+   "Juni",
+   "Juli",
+   "Aug",
+   "Sep",
+   "Okt",
+   "Nov",
+   "Dez"
+  ],
+  "cell": "{wd} {d}. {mon}",
+  "cal_27": "27. Nacht am Vorabend",
+  "cal_30": "oder Eid al-Fitr",
+  "legend": "Die letzten zehn Tage",
+  "plan_h": "Plane deine nachzuholenden Fastentage vor dem Ramadan",
+  "plan_p": "Fastentage, die im Ramadan wegen der Periode, einer Krankheit oder einer Reise ausfallen, werden später nachgeholt: ein Tag für jeden Tag (Koran 2:184). Gib ein, wie viele du schuldest und wie du fasten möchtest. Der Planer verteilt die Termine auf die Zeit von morgen bis Samstag, 6. Februar 2027, zwei Tage vor dem Ramadan.",
+  "owe_l": "Nachzuholende Fastentage",
+  "fewer": "Einen weniger",
+  "more": "Einen mehr",
+  "est_sum": "Du weißt nicht, wie viele? Schätz sie ab",
+  "est_r": "Ramadane mit versäumten Tagen",
+  "est_pd": "Versäumte Tage in einem üblichen Ramadan",
+  "est_go": "Diese Schätzung übernehmen",
+  "pace_l": "Wie möchtest du fasten?",
+  "paces": [
+   "Montags &amp; donnerstags",
+   "An Wochenenden",
+   "Jeden zweiten Tag",
+   "Jeden Tag"
+  ],
+  "skip_l": "Meine erwarteten Periodentage auslassen",
+  "last_l": "Erster Tag meiner letzten Periode",
+  "len_l": "Meine Periode dauert meist (Tage)",
+  "cyc_l": "Zykluslänge (Tage)",
+  "priv": "Nichts, was du eingibst, verlässt dieses Gerät.",
+  "js": {
+   "kicker": "Dein Plan",
+   "finish": "Dein letzter Nachholtag: {date}",
+   "sub": "{n} Fastentage, mit {gap} Tagen Puffer vor dem Ramadan.",
+   "sub_1": "1 Fastentag, mit {gap} Tagen Puffer vor dem Ramadan.",
+   "warn_k": "In diesem Tempo reichen die Tage nicht",
+   "warn_h": "{fit} von {n} Fastentagen passen vor den Ramadan",
+   "warn_p": "Probiere oben ein schnelleres Tempo. Fastentage, die nicht mehr passen, können auch nach dem Eid nachgeholt werden.",
+   "none": "Nichts nachzuholen. Möge Allah dein Fasten annehmen.",
+   "ics": "In meinen Kalender eintragen",
+   "copy": "Daten kopieren",
+   "copied": "Kopiert",
+   "ics_sum": "Nachholfasten ({i} von {n})",
+   "ics_desc": "Nachholtag für das Fasten. Geplant mit mylunora.app",
+   "ics_file": "qada-fastentage-vor-ramadan-2027.ics"
+  },
+  "prose_h": "Wenn deine Periode in den Ramadan fällt",
+  "prose": [
+   "Eine Frau fastet nicht, solange sie ihre Periode hat oder nach der Geburt blutet, und ein Fastentag zählt nicht, wenn die Blutung vor Sonnenuntergang einsetzt, auch kurz davor. Jeden versäumten Tag holt sie später nach. Aisha sagte: „Uns wurde befohlen, die Fastentage nachzuholen, und uns wurde nicht befohlen, die Gebete nachzuholen“ (<a href=\"https://sunnah.com/muslim:335c\" rel=\"noopener\">Sahih Muslim 335</a>).",
+   "Endet die Blutung vor dem Morgengrauen, fastet sie an diesem Tag. Die meisten Gelehrten halten das Fasten auch dann für gültig, wenn sie den Ghusl erst nach Beginn des Fajr vollzieht.",
+   "Zum Nachholen hat sie Zeit bis zum nächsten Ramadan. Aisha holte ihre Tage im Sha&#8217;ban nach, dem Monat davor (<a href=\"https://sunnah.com/bukhari:1950\" rel=\"noopener\">Sahih al-Bukhari 1950</a>). Werden die Tage ohne triftigen Grund über den nächsten Ramadan hinaus aufgeschoben, verlangt die hanafitische Rechtsschule nur das Nachholen; die malikitische, die schafiitische und die hanbalitische Rechtsschule verlangen zusätzlich zum nachgeholten Fasten die Fidya, also das Speisen eines Bedürftigen für jeden Tag.",
+   "Auch an den Periodentagen bleibt vieles vom Ramadan: Dhikr, Dua, Spenden, den Koran hören und anderen beim Fastenbrechen helfen. Ob sie den Koran auswendig rezitieren oder auf dem Bildschirm lesen darf, beurteilen die Rechtsschulen unterschiedlich. <a href=\"{period_guide}\">Was du in der Periode tun kannst, Rechtsschule für Rechtsschule</a>."
+  ],
+  "disclaim": "Diese Seite stellt verbreitete Positionen der Gelehrten mit ihren Quellen dar. Sie ersetzt kein Rechtsgutachten (Fatwa); für deine eigene Situation frag eine Gelehrte oder einen Gelehrten deines Vertrauens.",
+  "faq_h": "Fragen",
+  "faq": [
+   [
+    "Wann ist Ramadan 2027?",
+    "Ramadan 2027 beginnt voraussichtlich am Montag, 8. Februar 2027, das erste Tarawih ist also am Sonntagabend, 7. Februar. Gemeinden, die auf die Mondsichtung vor Ort warten, beginnen eventuell einen Tag später; frag deshalb in deiner Moschee nach."
+   ],
+   [
+    "Wann ist Eid al-Fitr 2027?",
+    "Eid al-Fitr, das Fest des Fastenbrechens, wird voraussichtlich am Dienstag, 9. März 2027 gefeiert. Dauert der Ramadan 30 Tage, fällt das Fest auf Mittwoch, 10. März."
+   ],
+   [
+    "Wie viele Tage sind es noch bis Ramadan 2027?",
+    "Der Countdown oben auf dieser Seite aktualisiert sich jeden Tag anhand des Datums deines Geräts."
+   ],
+   [
+    "Darf man in der Periode fasten?",
+    "Nein. Eine Frau fastet nicht, solange sie ihre Periode hat oder nach der Geburt blutet, und ein Fastentag zählt nicht, wenn die Blutung vor Sonnenuntergang einsetzt. Jeder versäumte Tag wird später nachgeholt. Aisha sagte: „Uns wurde befohlen, die Fastentage nachzuholen, und uns wurde nicht befohlen, die Gebete nachzuholen“ (Sahih Muslim 335)."
+   ],
+   [
+    "Muss ich meine Fastentage vor dem nächsten Ramadan nachholen?",
+    "Zum Nachholen bleibt Zeit bis zum nächsten Ramadan; Aisha holte ihre Tage im Sha&#8217;ban nach, dem Monat davor (Sahih al-Bukhari 1950). Werden die Tage ohne triftigen Grund über den nächsten Ramadan hinaus aufgeschoben, verlangt die hanafitische Rechtsschule nur das Nachholen. Die malikitische, die schafiitische und die hanbalitische Rechtsschule verlangen zusätzlich die Fidya, das Speisen eines Bedürftigen für jeden Tag."
+   ],
+   [
+    "Was, wenn ich nicht weiß, wie viele Fastentage ich schulde?",
+    "Gelehrte raten meist, so gut wie möglich zu schätzen und im Zweifel die höhere Zahl zu nehmen, damit die Schuld ganz beglichen ist. Die Schätzung im Planer (Ramadane mit versäumten Tagen mal die übliche Zahl der Tage) gibt dir einen Anfang."
+   ],
+   [
+    "Kann ich die Fidya zahlen, statt die Fastentage nachzuholen?",
+    "Die Fidya ersetzt das Fasten nur für Menschen, die weder jetzt noch später fasten können, etwa sehr alte oder chronisch kranke Menschen. Die Periode ist vorübergehend, deshalb werden diese Tage durch Fasten nachgeholt."
+   ],
+   [
+    "Wie hilft mir Lunora dabei?",
+    "Im Periodenmodus markierst du die Tage, die du im Ramadan versäumst, und der Zähler für nachzuholende Fastentage zeigt dir, wie viele noch offen sind."
+   ]
+  ],
+  "cta_h": "Behalte den Überblick in Lunora",
+  "cta_p": "Der Periodenmodus markiert die Tage, die du im Ramadan versäumst, und zählt mit, wie viele Fastentage du noch nachholen musst, neben Gebetszeiten, Koran und Duas. Ohne Werbung, in 9 Sprachen.",
+  "cta_link": "Periodenmodus ansehen",
+  "guide_k": "Ramadan 2027",
+  "guide_h": "Ramadan 2027: Termine und ein Planer für nachzuholende Fastentage",
+  "guide_p": "Die wichtigsten Termine, der ganze Kalender und ein privater Planer für die Fastentage, die du schuldest.",
+  "foot": "Ramadan 2027",
+  "ld_name": "Ramadan 2027: Termine, Kalender und ein Plan für nachzuholende Fastentage",
+  "planner": "Qada-Fastenplaner",
+  "planner_desc": "Verteilt die Ramadan-Fastentage, die du schuldest, auf die Tage vor Ramadan 2027, lässt erwartete Periodentage aus und exportiert die Termine in deinen Kalender."
+ }
+}

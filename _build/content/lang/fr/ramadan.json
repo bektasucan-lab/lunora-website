@@ -1,0 +1,187 @@
+{
+ "lang": "fr",
+ "ramadan": {
+  "path": "/fr/ramadan-2027.html",
+  "intl": "fr-FR",
+  "crumb": "Ramadan 2027",
+  "title": "Ramadan 2027 : dates, calendrier, jours à rattraper | Lunora",
+  "desc": "Le Ramadan 2027 devrait commencer le lundi 8 février, avec l'Aïd el-Fitr le 9 mars. Dates clés, calendrier et planificateur pour rattraper tes jours de jeûne.",
+  "pill": "Mis à jour le 4 décembre 2026",
+  "h1": "Ramadan 2027 : dates, calendrier et plan pour rattraper tes jours de jeûne",
+  "lead": "Le Ramadan 2027 (1448) devrait commencer le lundi 8 février 2027, avec les premières tarawih le soir du dimanche 7 février. Tu trouveras ici les dates clés, le calendrier complet et un planificateur qui répartit les jours de jeûne à rattraper sur les semaines précédant le mois béni.",
+  "jump": "Planifier mes jeûnes à rattraper",
+  "count_l": "Avant le premier jour de jeûne",
+  "day": "jour",
+  "days": "jours",
+  "began": "Le Ramadan a commencé",
+  "passed": "Le Ramadan 2027 est terminé",
+  "count_rows": [
+   [
+    "Premières tarawih",
+    "Dim. 7 févr., au soir",
+    ""
+   ],
+   [
+    "Premier jour de jeûne",
+    "Lun. 8 févr.",
+    ""
+   ],
+   [
+    "Aïd el-Fitr",
+    "Mar. 9 mars",
+    "ou mer. 10"
+   ]
+  ],
+  "count_note": "Dates prévisionnelles. Ta mosquée les confirme par l'observation de la lune ou par le calcul.",
+  "keys_h": "Les dates clés du Ramadan 2027",
+  "keys_p": "Elles suivent le calendrier Umm al-Qura et le calcul astronomique. Les communautés qui attendent l'observation locale de la lune peuvent décaler chaque date d'un jour.",
+  "keys": [
+   [
+    "Dimanche 7 février",
+    "1re nuit du Ramadan",
+    "Le nouveau mois commence au coucher du soleil. Premières tarawih après Isha."
+   ],
+   [
+    "Lundi 8 février",
+    "Premier jour de jeûne",
+    "Souhour avant Fajr, puis premier jour de jeûne."
+   ],
+   [
+    "Samedi 27 février",
+    "Début des dix dernières nuits",
+    "Au coucher du soleil commence la 21e nuit. La Nuit du Destin se cherche dans les nuits impaires (Sahih al-Bukhari 2017)."
+   ],
+   [
+    "Vendredi 5 mars",
+    "27e nuit",
+    "Au coucher du soleil. Beaucoup la passent en prière, mais la Nuit du Destin peut tomber n'importe quelle nuit impaire."
+   ],
+   [
+    "Lundi 8 mars",
+    "Dernier jour de jeûne, si le mois compte 29 jours",
+    "Mardi 9 mars si le Ramadan compte 30 jours."
+   ],
+   [
+    "Mardi 9 mars",
+    "Aïd el-Fitr",
+    "Ou mercredi 10 mars. La zakat al-fitr se donne avant la prière de l'Aïd."
+   ]
+  ],
+  "cal_h": "Calendrier du Ramadan 2027",
+  "cal_p": "Chaque case est un jour de jeûne : la date du Ramadan au-dessus, la date grégorienne en dessous. La nuit qui précède chaque jour lui appartient : la 27e nuit est donc le soir du vendredi 5 mars.",
+  "wd": [
+   "lun.",
+   "mar.",
+   "mer.",
+   "jeu.",
+   "ven.",
+   "sam.",
+   "dim."
+  ],
+  "mon": [
+   "janv.",
+   "févr.",
+   "mars",
+   "avr.",
+   "mai",
+   "juin",
+   "juil.",
+   "août",
+   "sept.",
+   "oct.",
+   "nov.",
+   "déc."
+  ],
+  "cell": "{wd} {d} {mon}",
+  "cal_27": "27e nuit : la veille au soir",
+  "cal_30": "ou Aïd el-Fitr",
+  "legend": "Les dix derniers jours",
+  "plan_h": "Planifie tes jeûnes à rattraper avant le Ramadan",
+  "plan_p": "Les jours de Ramadan manqués (règles, maladie, voyage) se rattrapent plus tard, un jour pour un jour (Coran 2:184). Indique combien tu en dois et ton rythme. Le planificateur propose des dates de demain jusqu'au samedi 6 février 2027, deux jours avant le début du Ramadan.",
+  "owe_l": "Jours à rattraper",
+  "fewer": "Un de moins",
+  "more": "Un de plus",
+  "est_sum": "Tu ne sais pas combien ? Fais une estimation",
+  "est_r": "Ramadans avec des jours manqués",
+  "est_pd": "Jours manqués lors d'un Ramadan habituel",
+  "est_go": "Utiliser cette estimation",
+  "pace_l": "Ton rythme de jeûne",
+  "paces": [
+   "Lundis et jeudis",
+   "Week-ends",
+   "Un jour sur deux",
+   "Tous les jours"
+  ],
+  "skip_l": "Exclure mes jours de règles prévus",
+  "last_l": "Premier jour de mes dernières règles",
+  "len_l": "Durée habituelle des règles (jours)",
+  "cyc_l": "Durée du cycle (jours)",
+  "priv": "Rien de ce que tu saisis ne quitte cet appareil.",
+  "js": {
+   "kicker": "Ton plan",
+   "finish": "Tu peux terminer d'ici le {date}",
+   "sub": "{n} jours de jeûne, avec {gap} jours de marge avant le Ramadan.",
+   "sub_1": "1 jour de jeûne, avec {gap} jours de marge avant le Ramadan.",
+   "warn_k": "Pas assez de jours à ce rythme",
+   "warn_h": "Avant le Ramadan : {fit} sur {n} seulement",
+   "warn_p": "Essaie un rythme plus soutenu ci-dessus. Les jours qui ne tiennent pas peuvent encore être rattrapés après l'Aïd.",
+   "none": "Rien à rattraper. Qu'Allah accepte tes jeûnes.",
+   "ics": "Ajouter à mon calendrier",
+   "copy": "Copier les dates",
+   "copied": "Copié",
+   "ics_sum": "Jeûne de rattrapage ({i} sur {n})",
+   "ics_desc": "Jeûne de rattrapage. Planifié avec mylunora.app",
+   "ics_file": "rattrapage-jeune-ramadan-2027.ics"
+  },
+  "prose_h": "Si tes règles arrivent pendant le Ramadan",
+  "prose": [
+   "Une femme ne jeûne pas pendant ses règles ni pendant les saignements qui suivent un accouchement, et le jeûne n'est pas valable si le sang apparaît avant le coucher du soleil, même peu avant. Elle rattrape chaque jour manqué plus tard. Aïcha a dit : « On nous ordonnait de rattraper les jeûnes, et on ne nous ordonnait pas de rattraper les prières » (<a href=\"https://sunnah.com/muslim:335c\" rel=\"noopener\">Sahih Muslim 335</a>).",
+   "Si le sang cesse avant l'aube, elle jeûne ce jour-là. La majorité des savants considèrent que le jeûne est valable même si elle ne fait le ghusl qu'après le début de Fajr.",
+   "Le délai pour rattraper court jusqu'au Ramadan suivant. Aïcha rattrapait les siens en Chaabane, le mois qui le précède (<a href=\"https://sunnah.com/bukhari:1950\" rel=\"noopener\">Sahih al-Bukhari 1950</a>). Si les jeûnes sont repoussés au-delà du Ramadan suivant sans excuse, les écoles malikite, chaféite et hanbalite ajoutent la fidya (nourrir une personne dans le besoin pour chaque jour) en plus du jeûne de rattrapage ; l'école hanafite ne demande que le rattrapage.",
+   "Pendant tes règles, tout le reste du Ramadan t'est ouvert : dhikr, invocations, charité, écoute du Coran, repas offerts à ceux qui rompent le jeûne. Réciter le Coran de mémoire ou le lire sur un écran : là, les avis diffèrent selon les écoles. <a href=\"{period_guide}\">Ce que tu peux faire pendant tes règles, école par école</a>."
+  ],
+  "disclaim": "Cette page présente des positions courantes des savants avec leurs sources. Ce n'est pas un avis juridique ; pour ta situation, demande à un savant en qui tu as confiance.",
+  "faq_h": "Questions",
+  "faq": [
+   [
+    "Quand commence le Ramadan 2027 ?",
+    "Le Ramadan 2027 devrait commencer le lundi 8 février 2027, avec les premières tarawih le soir du dimanche 7 février. Les communautés qui attendent l'observation locale de la lune peuvent commencer un jour plus tard : vérifie auprès de ta mosquée."
+   ],
+   [
+    "Quand est l'Aïd el-Fitr 2027 ?",
+    "L'Aïd el-Fitr est attendu le mardi 9 mars 2027. Si le Ramadan compte 30 jours, l'Aïd tombe le mercredi 10 mars."
+   ],
+   [
+    "Combien de jours reste-t-il avant le Ramadan 2027 ?",
+    "Le compte à rebours en haut de cette page se met à jour chaque jour d'après la date de ton appareil."
+   ],
+   [
+    "Peut-on jeûner pendant ses règles ?",
+    "Non. Une femme ne jeûne pas pendant ses règles ni pendant les saignements qui suivent un accouchement, et le jeûne n'est pas valable si le sang apparaît avant le coucher du soleil. Chaque jour manqué se rattrape plus tard. Aïcha a dit : « On nous ordonnait de rattraper les jeûnes, et on ne nous ordonnait pas de rattraper les prières » (Sahih Muslim 335)."
+   ],
+   [
+    "Dois-je rattraper mes jeûnes avant le prochain Ramadan ?",
+    "Le délai court jusqu'au Ramadan suivant ; Aïcha rattrapait les siens en Chaabane, le mois qui le précède (Sahih al-Bukhari 1950). Si les jeûnes sont repoussés au-delà du Ramadan suivant sans excuse, les écoles malikite, chaféite et hanbalite ajoutent la fidya (nourrir une personne dans le besoin pour chaque jour) en plus du jeûne de rattrapage. L'école hanafite ne demande que le rattrapage."
+   ],
+   [
+    "Et si je ne sais plus combien de jours je dois ?",
+    "Les savants conseillent en général de faire la meilleure estimation possible et, en cas de doute, de retenir le nombre le plus élevé pour que la dette soit entièrement réglée. L'estimation du planificateur (nombre de Ramadans avec des jours manqués multiplié par le nombre habituel de jours manqués) te donne un point de départ."
+   ],
+   [
+    "Puis-je payer la fidya à la place de rattraper mes jeûnes ?",
+    "La fidya ne remplace le jeûne que pour la personne qui ne peut pas jeûner et n'en sera pas capable plus tard, comme une personne très âgée ou atteinte d'une maladie chronique. Les règles, elles, sont passagères : ces jours se rattrapent donc en jeûnant."
+   ]
+  ],
+  "cta_h": "Garde le compte dans Lunora",
+  "cta_p": "Le Mode règles marque les jours que tu manques pendant le Ramadan et tient le compte des jeûnes qu'il te reste à rattraper. Dans la même application : horaires de prière, Coran et invocations. Sans publicité, en 9 langues.",
+  "cta_link": "Découvrir le Mode règles",
+  "guide_k": "Ramadan 2027",
+  "guide_h": "Dates du Ramadan 2027 et planificateur de jeûnes à rattraper",
+  "guide_p": "Dates clés, calendrier complet et planificateur privé pour les jeûnes que tu dois.",
+  "foot": "Ramadan 2027",
+  "ld_name": "Ramadan 2027 : dates, calendrier et plan pour rattraper tes jours de jeûne",
+  "planner": "Planificateur de jeûnes de rattrapage",
+  "planner_desc": "Répartit les jours de Ramadan que tu dois sur les jours précédant le Ramadan 2027, ignore tes jours de règles prévus et exporte les dates vers ton calendrier.",
+  "day1": "1er"
+ }
+}
