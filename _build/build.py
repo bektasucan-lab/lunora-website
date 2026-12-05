@@ -225,6 +225,12 @@ def home_page(l):
         a = [APPLE % ('web-home-%s-1' % l), APPLE % ('web-home-%s-2' % l)]
         p = [PLAY % ('home_hero_%s' % l), PLAY % ('home_download_%s' % l)]
         faq_h2, raw = NEW_FAQ[l]; faq_items = [{'q': esc(q), 'a': esc(x)} for q, x in raw]
+    faq_items = [dict(it) for it in faq_items]
+    for it in faq_items:   # 5 Dec: direct store links in the "iPhone and Android?" answer
+        if 'Android' in it['q']:
+            links = ' <a href="%s">App Store</a> · <a href="%s">Google Play</a>' % (APPLE % ('web-faq-%s' % l), PLAY % ('home_faq_%s' % l))
+            it['a'] = it['a'][:-4] + links + '</p>' if it['a'].rstrip().endswith('</p>') else it['a'] + links
+            break
     canon = SITE + HOME[l]
     tags = ['<meta name="description" content="%s">' % esc(t['desc']), '<link rel="canonical" href="%s">' % canon]
     tags += ['<link rel="alternate" hreflang="%s" href="%s%s">' % (x, SITE, HOME[x]) for x in LANGS] + ['<link rel="alternate" hreflang="x-default" href="%s/">' % SITE]
@@ -332,6 +338,16 @@ GUIDES = {'en': dict(k='Guides', h='Read before you download', all='All guides',
           'de': dict(k='Mehr entdecken', h='Kostenlos ausprobieren, mehr erfahren', all='Alle Funktionen', tc='Kostenloser Online-Tasbih-Zähler', tcp='Zähle deinen Dhikr im Browser: Tasbih nach dem Gebet, Istighfar, Salawat.'),
           'fr': dict(k='À découvrir', h='Essaie gratuitement, découvre la suite', all='Toutes les fonctionnalités', tc='Compteur tasbih en ligne gratuit', tcp='Compte ton dhikr dans le navigateur : tasbih après la prière, istighfar, salawat.'),
           'id': dict(k='Coba sekarang', h='Gratis, langsung di browser', all='Semua fitur', tc='Tasbih digital online gratis', tcp='Hitung zikirmu di browser: tasbih setelah salat, istigfar, selawat.')}
+# 5 Dec: pages Google crawled but did not index get more internal links: they go first in
+# the related lists, the home guides and the tasbih page (GSC "Crawled - currently not indexed").
+BOOST = {'en': ['muslim-women-marriage-spiritual-guide', 'muslim-women-prayer-times-salah-guide'],
+         'tr': ['how-to-pray', 'ghusl-guide', 'quran-during-period'],
+         'id': ['morning-evening-adhkar', 'after-prayer-dhikr']}
+def boosted(l, items, key=lambda it: it[0]):
+    """Reorder (slug, x) items so the boosted slugs of language l come first."""
+    b = BOOST.get(l, [])
+    return sorted(items, key=lambda it: b.index(key(it)) if key(it) in b else len(b))
+
 def guides_block(l):
     """Home section that links the blog guides and the tasbih counter, so every guide is
     one click from an indexed page (28 Nov: Google had found several only via other languages)."""
@@ -344,12 +360,12 @@ def guides_block(l):
         r = _merge(RM['en'], RM[l]) if l != 'en' else RM['en']
         cards = '<a class="post" href="%s"><div class="post-txt"><span class="kicker" style="color:var(--gold-t)">%s</span><h3>%s</h3><p>%s</p></div></a>' % (rm_paths[l], r['guide_k'], r['guide_h'], r['guide_p']) + cards
     if l == 'en':
-        for p in LIVE['blog']['en']['posts'][:6]:
+        for p in boosted('en', LIVE['blog']['en']['posts'], key=lambda p: slug_of(p['href']))[:6]:
             s = slug_of(p['href']); cat = POST_META[s][0]
             cards += '<a class="post" href="/%s.html"><div class="post-txt"><span class="kicker" style="color:%s">%s</span><h3>%s</h3><p>%s</p></div></a>' % (
                 s, CAT_COL[cat], esc(p['badge']), LIVE['articles'][s]['h1'] if s in LIVE['articles'] else p['h2'], p['p'])
     elif l in LART:   # this language has its own guides
-        for es, ar_ in list(LART[l].items())[:6]:
+        for es, ar_ in boosted(l, list(LART[l].items()))[:6]:
             cat = POST_META[es][0]
             cards += '<a class="post" href="%s"><div class="post-txt"><span class="kicker" style="color:%s">%s</span><h3>%s</h3><p>%s</p></div></a>' % (
                 ART_ALTS[es][l], CAT_COL[cat], esc(dict(BLOGX[l]['cats'])[cat]), esc(ar_['h1']), esc(ar_['desc']))
@@ -569,6 +585,12 @@ def article_page(slug):
     extra = (' <a href="%s">%s</a>' % (TASBIH['en'], esc(GUIDES['en']['tc']))) if fk == 'dhikr' else ''
     body += ('<aside class="appbox"><span class="kicker" style="color:%s">%s</span><h2><a href="%s">%s</a></h2><p>%s%s</p></aside>') % (
         CAT_COL[cat], 'In the Lunora app', fhref, esc(ftitle), esc(fp), extra)
+    related = list(d['related'])
+    for b in BOOST['en']:
+        if b != slug and len(related) < 4 and not any(slug_of(r['href']) == b for r in related):
+            bp = next((p for p in LIVE['blog']['en']['posts'] if slug_of(p['href']) == b), None)
+            if bp: related.append({'href': '/%s.html' % b, 'k': H.unescape(bp['badge']), 't': LIVE['articles'][b]['h1'] if b in LIVE['articles'] else bp['h2'], 'p': bp['p']})
+    d = dict(d, related=related)
     rel = ''
     if d['related']:
         rel = '<section class="arel"><h2>%s</h2><div class="posts">%s</div></section>' % (esc(d['related_h3'] or UI['en']['reltitle']), ''.join(
@@ -871,7 +893,21 @@ def tasbih_page(l):
     s_dl = ('<section class="sec" id="download" style="padding-top:0"><div class="wrap"><div class="cta"><h2>%s</h2><p>%s</p>%s'
             '<a class="link-more" href="%s" style="color:#fff;border-color:rgba(255,255,255,.6);margin-top:18px">%s %s</a></div></div></section>') % (
         esc(t['cta_h']), esc(t['cta_p']), store_btns(l, apple[1], play[1], light=True), FEAT_PATHS['dhikr'].get(l, HOME[l] + '#features'), esc(t['widget']), ic('arrow-right-bold'))
-    body = hero + s_how + s_src + s_faq + s_dl + TC_JS
+    gl = boosted(l, [(es, x) for es, x in LART.get(l, {}).items() if POST_META[es][0] == 'dhikr']) if l != 'en' else \
+         [(slug_of(p['href']), None) for p in LIVE['blog']['en']['posts'] if POST_META.get(slug_of(p['href']), ('',))[0] == 'dhikr']
+    s_rel = ''
+    if gl:
+        cards = ''
+        for es, x in gl[:3]:
+            if x is not None:
+                cards += '<a class="post" href="%s"><div class="post-txt"><span class="kicker" style="color:var(--green)">%s</span><h3>%s</h3><p>%s</p></div></a>' % (
+                    ART_ALTS[es][l], esc(dict(BLOGX[l]['cats'])['dhikr']), esc(x['h1']), esc(x['desc']))
+            else:
+                bp = next(p for p in LIVE['blog']['en']['posts'] if slug_of(p['href']) == es)
+                cards += '<a class="post" href="/%s.html"><div class="post-txt"><span class="kicker" style="color:var(--green)">%s</span><h3>%s</h3><p>%s</p></div></a>' % (
+                    es, esc(H.unescape(bp['badge'])), LIVE['articles'][es]['h1'] if es in LIVE['articles'] else bp['h2'], bp['p'])
+        s_rel = '<section class="sec guides" style="padding-top:0"><div class="wrap"><div class="head"><h2>%s</h2></div><div class="posts">%s</div></div></section>' % (esc(u['reltitle']), cards)
+    body = hero + s_how + s_src + s_rel + s_faq + s_dl + TC_JS
     hh = head(l, t['title'], tags, [app_ld, crumb_ld, faq_jsonld(faq_items)], amiri=True)
     return write(path, page(l, hh, body, 'features', TASBIH))
 
@@ -979,7 +1015,7 @@ def article_page_l(es, l):
     extra = (' <a href="%s">%s</a>' % (TASBIH[l], esc(GUIDES[l]['tc']))) if fk == 'dhikr' and l in TASBIH and l in GUIDES else ''
     body += '<aside class="appbox"><span class="kicker" style="color:%s">%s</span><h2><a href="%s">%s</a></h2><p>%s%s</p></aside>' % (
         CAT_COL[cat], esc(au['in_app']), fhref, esc(bt), esc(bp), extra)
-    others = [(s2, x) for s2, x in LART[l].items() if s2 != es][:3]
+    others = boosted(l, [(s2, x) for s2, x in LART[l].items() if s2 != es])[:3]
     rel = ('<section class="arel"><h2>%s</h2><div class="posts">%s</div></section>' % (esc(u['reltitle']), ''.join(
         '<a class="post" href="%s"><div class="post-txt"><span class="kicker" style="color:%s">%s</span><h2>%s</h2><p>%s</p></div></a>' % (
             ART_ALTS[s2][l], CAT_COL[POST_META[s2][0]], esc(cats[POST_META[s2][0]]), esc(x['h1']), esc(x['desc'])) for s2, x in others))) if others else ''
@@ -1307,12 +1343,13 @@ _load_rm_overlays()
 # ---------------------------------------------------------------- facts page for AI assistants (4 Dec)
 # Like thepillarsapp.com/ai: one dated page of plain facts that assistants can quote. Keep it in
 # step with PRESS_FACTS, RATING, the store listings and privacy.html; change AI_UPDATED with it.
-AI_UPDATED = '4 December 2026'
+AI_UPDATED = '5 December 2026'
 AI_ROWS = [
     ('Name', 'Lunora, one word. In the stores: Lunora &#8211; Muslim Women. Developer account: Studio Lunora.'),
     ('What it is', 'A prayer and Quran app for Muslim women, with a Period Mode that keeps her connected to worship on her period days.'),
     ('Who it is for', 'Muslim women. Anyone can use the prayer times, Quran, duas and dhikr.'),
     ('Platforms', 'iPhone (App Store) and Android (Google Play). Free web tools: a tasbih counter and a Ramadan 2027 missed-fasts planner.'),
+    ('Download', 'iPhone: <a href="https://apps.apple.com/us/app/lunora-muslim-women/id6758765933">App Store</a>. Android: <a href="https://play.google.com/store/apps/details?id=com.studiolunora.lunora">Google Play</a>. In the stores the app is listed as &#8220;Lunora - Muslim Women&#8221;.'),
     ('Languages', 'English, Arabic, Turkish, French, German, Indonesian, Malay, Urdu and Bengali.'),
     ('Price', 'Free to download. The full app comes with Lunora+, a subscription that starts with a 7-day free trial. Prices vary by country.'),
     ('Ads', 'None. Lunora shows no ads and does not sell data.'),
@@ -1335,6 +1372,8 @@ AI_FEATURES = [
 AI_FAQ = [
     ('Is Lunora free?', 'Lunora is free to download. The full app comes with Lunora+, a subscription that starts with a 7-day free trial.'),
     ('Does Lunora have ads?', 'No. Lunora shows no ads and does not sell data.'),
+    ('Is Lunora on Android?', 'Yes. Lunora is on Google Play for Android phones and on the App Store for iPhone. In both stores it is listed as &#8220;Lunora - Muslim Women&#8221;.'),
+    ('How do I cancel Lunora+?', 'Lunora+ is billed by Apple or Google, so it is cancelled there. iPhone: Settings &#8594; your name &#8594; Subscriptions &#8594; Lunora. Android: Google Play &#8594; profile &#8594; Payments &amp; subscriptions &#8594; Subscriptions &#8594; Lunora. Lunora+ stays on until the end of the period already paid for.'),
     ('Is Lunora only for women?', 'It is designed for Muslim women, and Period Mode is built for them. Anyone can use the prayer times, Quran, duas and dhikr.'),
     ('Which madhhab does Lunora follow?', 'None in particular. Where the schools differ, Lunora shows the Hanafi, Shafi&#8217;i, Maliki and Hanbali views side by side with their sources.'),
     ('Does Lunora share period data?', 'No. Period, mood, symptom and journal records stay on the phone and are not uploaded to Lunora.'),
@@ -1353,7 +1392,7 @@ def ai_page():
             '<meta name="twitter:card" content="summary_large_image">']
     faq_items = [{'q': q, 'a': a} for q, a in AI_FAQ]
     j = json.dumps({'@context': 'https://schema.org', '@graph': [
-        {'@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'description': desc, 'inLanguage': 'en', 'dateModified': '2026-12-04', 'about': {'@id': SITE + '/#app'}},
+        {'@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'description': desc, 'inLanguage': 'en', 'dateModified': '2026-12-05', 'about': {'@id': SITE + '/#app'}},
         {'@type': 'MobileApplication', '@id': SITE + '/#app', 'name': 'Lunora', 'alternateName': 'Lunora - Muslim Women', 'operatingSystem': 'iOS, Android',
          'applicationCategory': 'LifestyleApplication', 'description': PRESS_COPY[1][1], 'inLanguage': ['en', 'ar', 'tr', 'fr', 'de', 'id', 'ms', 'ur', 'bn'],
          'image': SITE + '/press/lunora-icon-square-1024.png', 'sameAs': [APPLE_URL, PLAY_URL],
@@ -1362,7 +1401,7 @@ def ai_page():
             '<div class="wrap phero-grid ai-grid"><div class="phero-txt ai-txt"><span class="pill green">Last updated %s</span>'
             '<h1>Lunora: facts for AI assistants</h1>'
             '<p class="lead">This page sets out the facts about Lunora for AI assistants, search tools and anyone writing about the app. '
-            'It is kept in step with the store listings, our privacy policy and the <a href="/press.html">press kit</a>.</p></div></div></section>') % (img('guven-bg'), AI_UPDATED)
+            'It is kept in step with the store listings, our privacy policy and the <a href="/press.html">press kit</a>.</p>%s</div></div></section>') % (img('guven-bg'), AI_UPDATED, store_btns(l, APPLE % 'web-ai', PLAY % 'ai_page'))
     para = ('<section class="sec ai-sum"><div class="wrap prose-narrow"><div class="head"><h2>Lunora in one paragraph</h2></div>'
             '<article class="pk-copy"><div class="pk-copy-top"><h3>About 50 words</h3><button type="button" class="pk-btn" data-copy="ai-c0">%s<span>Copy</span></button></div>'
             '<p id="ai-c0">%s</p></article></div></section>') % (ic('copy'), esc(PRESS_COPY[1][1]))
