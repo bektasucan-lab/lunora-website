@@ -360,7 +360,8 @@ def guides_block(l):
         r = _merge(RM['en'], RM[l]) if l != 'en' else RM['en']
         cards = '<a class="post" href="%s"><div class="post-txt"><span class="kicker" style="color:var(--gold-t)">%s</span><h3>%s</h3><p>%s</p></div></a>' % (rm_paths[l], r['guide_k'], r['guide_h'], r['guide_p']) + cards
     if l == 'en':
-        for p in boosted('en', LIVE['blog']['en']['posts'], key=lambda p: slug_of(p['href']))[:6]:
+        cards += en_topic_cards()
+        for p in boosted('en', LIVE['blog']['en']['posts'], key=lambda p: slug_of(p['href']))[:6 - len(LART.get('en', {}))]:
             s = slug_of(p['href']); cat = POST_META[s][0]
             cards += '<a class="post" href="/%s.html"><div class="post-txt"><span class="kicker" style="color:%s">%s</span><h3>%s</h3><p>%s</p></div></a>' % (
                 s, CAT_COL[cat], esc(p['badge']), LIVE['articles'][s]['h1'] if s in LIVE['articles'] else p['h2'], p['p'])
@@ -530,6 +531,11 @@ def slug_of(href): return href.split('/')[-1].replace('.html', '')
 def blog_page(l):
     d = LIVE['blog'][l]; bt = BLOG_TXT[l]; u = UI[l]
     posts = ''
+    for es, a in reversed(list(LART.get(l, {}).items())):   # topic guides from content/lang/<l> (English since 6 Dec)
+        cat, im = POST_META[es]
+        posts += ('<a class="post" href="%s" data-cat="%s"><div class="post-img"><img src="%s" alt="" loading="lazy"></div><div class="post-txt">'
+                  '<span class="kicker" style="color:%s">%s</span><h2>%s</h2><p>%s</p><span class="meta"><time datetime="%s">%s</time> · %s %s</span></div></a>') % (
+            ART_ALTS[es][l], cat, img(im), CAT_COL[cat], esc(dict(CATS[l])[cat]), esc(a['h1']), esc(a['desc']), a['date'], esc(a['date_label']), esc('%s %s' % (a['minutes'], u['minread'])), ic('arrow-right-bold'))
     for p in d['posts']:
         s = slug_of(p['href']); cat, im = POST_META[s]
         href = '/' + s + '.html'
@@ -894,6 +900,7 @@ def tasbih_page(l):
             '<a class="link-more" href="%s" style="color:#fff;border-color:rgba(255,255,255,.6);margin-top:18px">%s %s</a></div></div></section>') % (
         esc(t['cta_h']), esc(t['cta_p']), store_btns(l, apple[1], play[1], light=True), FEAT_PATHS['dhikr'].get(l, HOME[l] + '#features'), esc(t['widget']), ic('arrow-right-bold'))
     gl = boosted(l, [(es, x) for es, x in LART.get(l, {}).items() if POST_META[es][0] == 'dhikr']) if l != 'en' else \
+         [(es, x) for es, x in LART.get('en', {}).items() if POST_META[es][0] == 'dhikr'] + \
          [(slug_of(p['href']), None) for p in LIVE['blog']['en']['posts'] if POST_META.get(slug_of(p['href']), ('',))[0] == 'dhikr']
     s_rel = ''
     if gl:
@@ -901,7 +908,7 @@ def tasbih_page(l):
         for es, x in gl[:3]:
             if x is not None:
                 cards += '<a class="post" href="%s"><div class="post-txt"><span class="kicker" style="color:var(--green)">%s</span><h3>%s</h3><p>%s</p></div></a>' % (
-                    ART_ALTS[es][l], esc(dict(BLOGX[l]['cats'])['dhikr']), esc(x['h1']), esc(x['desc']))
+                    ART_ALTS[es][l], esc(dict((BLOGX.get(l) or {'cats': CATS[l]})['cats'])['dhikr']), esc(x['h1']), esc(x['desc']))
             else:
                 bp = next(p for p in LIVE['blog']['en']['posts'] if slug_of(p['href']) == es)
                 cards += '<a class="post" href="/%s.html"><div class="post-txt"><span class="kicker" style="color:var(--green)">%s</span><h3>%s</h3><p>%s</p></div></a>' % (
@@ -994,11 +1001,18 @@ def load_overlays():
             assert es in POST_META or es in TOPICS, (f, es)
             if es in TOPICS: POST_META.setdefault(es, TOPICS[es])
             LART.setdefault(l, {})[es] = a
-            ART_ALTS.setdefault(es, {} if es in TOPICS else {'en': '/%s.html' % es})[l] = '/%s/%s.html' % (l, a['slug'])
+            # English topic guides (6 Dec: 99 Names) sit at the root like the other English guides.
+            ART_ALTS.setdefault(es, {} if es in TOPICS else {'en': '/%s.html' % es})[l] = ('/%s.html' % a['slug']) if l == 'en' else '/%s/%s.html' % (l, a['slug'])
+
+def en_topic_cards(h='h3', cat=None):
+    """Cards for English topic guides (content/lang/en), newest first, for the English blog, home and tasbih page."""
+    return ''.join('<a class="post" href="%s"><div class="post-txt"><span class="kicker" style="color:%s">%s</span><%s>%s</%s><p>%s</p></div></a>' % (
+        ART_ALTS[es]['en'], CAT_COL[POST_META[es][0]], esc(dict(CATS['en'])[POST_META[es][0]]), h, esc(a['h1']), h, esc(a['desc']))
+        for es, a in reversed(list(LART.get('en', {}).items())) if cat is None or POST_META[es][0] == cat)
 
 def article_page_l(es, l):
     """A guide in another language (body written for that market, not a word-for-word translation)."""
-    a = LART[l][es]; au = ARTUI[l]; u = UI[l]; cat, im = POST_META[es]; bx = BLOGX[l]
+    a = LART[l][es]; au = ARTUI[l]; u = UI[l]; cat, im = POST_META[es]; bx = BLOGX.get(l) or {'cats': CATS[l]}
     path = ART_ALTS[es][l]; canon = SITE + path
     cats = dict(bx['cats'])
     crumbs = '<li><a href="%s">%s</a></li><li><a href="%s">%s</a></li><li aria-current="page">%s</li>' % (
@@ -1019,6 +1033,12 @@ def article_page_l(es, l):
     rel = ('<section class="arel"><h2>%s</h2><div class="posts">%s</div></section>' % (esc(u['reltitle']), ''.join(
         '<a class="post" href="%s"><div class="post-txt"><span class="kicker" style="color:%s">%s</span><h2>%s</h2><p>%s</p></div></a>' % (
             ART_ALTS[s2][l], CAT_COL[POST_META[s2][0]], esc(cats[POST_META[s2][0]]), esc(x['h1']), esc(x['desc'])) for s2, x in others))) if others else ''
+    if l == 'en' and not others:   # English guides live in live.json: relate to them, same category first
+        ps = sorted(LIVE['blog']['en']['posts'], key=lambda p: POST_META[slug_of(p['href'])][0] != cat)[:3]
+        rel = '<section class="arel"><h2>%s</h2><div class="posts">%s</div></section>' % (esc(u['reltitle']), ''.join(
+            '<a class="post" href="/%s.html"><div class="post-txt"><span class="kicker" style="color:%s">%s</span><h2>%s</h2><p>%s</p></div></a>' % (
+                slug_of(p['href']), CAT_COL[POST_META[slug_of(p['href'])][0]], esc(H.unescape(p['badge'])),
+                LIVE['articles'][slug_of(p['href'])]['h1'] if slug_of(p['href']) in LIVE['articles'] else p['h2'], p['p']) for p in ps))
     n = list(LART[l]).index(es) + 1
     apple, play = APPLE % ('web-art-%s-%d' % (l, n)), PLAY % ('article_%s_%d' % (l, n))
     cta = '<section class="acta" id="download"><div class="cta"><h2>%s</h2><p>%s</p>%s</div></section>' % (esc(au['cta_h']), esc(au['cta_p']), store_btns(l, apple, play, light=True))
@@ -1097,6 +1117,7 @@ def llms_txt():
     for s in POST_META:
         if s in TOPICS: continue
         L.append('- [%s](%s/%s.html)' % (page_title('/%s.html' % s), SITE, s))
+    L += ['- [%s](%s%s)' % (page_title(ART_ALTS[es]['en']), SITE, ART_ALTS[es]['en']) for es in LART.get('en', {})]
     for l in LANGS:
         if l == 'en': continue
         L += ['', '## %s (%s)' % (LNAME[l], l), '']
