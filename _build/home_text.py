@@ -6,7 +6,7 @@ only, Indonesian added. TR follows the live site's 'siz' voice."""
 T = {}
 T['en'] = dict(
   title='Lunora — Islamic App for Muslim Women | iPhone & Android',
-  desc='Lunora is an Islamic app for Muslim women on iPhone and Android: prayer times, the whole Quran, duas, dhikr and widgets, and a Period Mode with fiqh guidance from the four madhhabs. 9 languages, no ads, 7-day free trial.',
+  desc='Lunora is an Islamic app for Muslim women: prayer times, the Quran, duas and dhikr, and a Period Mode that adapts worship during menstruation, on iPhone and Android. 9 languages, no ads, 7-day free trial.',
   og='Lunora: prayer, Quran and your cycle, in one calm place',
   tag='Made for Muslim women', h1a='Prayer, Quran and your cycle,', h1b='in one calm place.',
   lead='Prayer times, the whole Quran, duas and dhikr, and a Period Mode that follows your worship days with care. No ads, in 9 languages. Try it free for 7 days.',

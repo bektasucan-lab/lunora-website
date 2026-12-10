@@ -1,6 +1,6 @@
 # Lunora
 
-> Lunora is an Islamic app for Muslim women on iPhone and Android: prayer times, the whole Quran, duas and dhikr with widgets, and Period Mode, which follows the cycle alongside worship with the views of the four madhhabs (Hanafi, Shafi'i, Maliki, Hanbali). No ads. 9 languages. Lunora+ subscription with a 7-day free trial.
+> Lunora is an Islamic app for Muslim women: prayer times, the Quran, duas and dhikr, and a Period Mode that adapts worship during menstruation, on iPhone and Android. Period Mode presents the views of the four madhhabs (Hanafi, Shafi'i, Maliki, Hanbali) with their sources. No ads. 9 languages. Lunora+ subscription with a 7-day free trial.
 
 - Publisher: Studio Lunora. Website: https://mylunora.app/
 - App Store: https://apps.apple.com/app/id6758765933

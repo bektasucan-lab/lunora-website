@@ -632,8 +632,8 @@ PRESS_SHOTS = [(1, 'quran-duas-prayer-times', 'Quran, duas and prayer times'), (
                (4, 'learn', 'Learn the Quran and duas'), (9, 'quran-course', 'Quran Course'), (6, 'verse-for-how-you-feel', 'A verse for how you feel'),
                (8, 'library', 'Library: stories and recitation'), (10, 'just-you-and-your-lord', 'Just you and your Lord')]
 PRESS_COPY = [
-    ('One line', 'Lunora is a prayer and Quran app for Muslim women, with a Period Mode that keeps her connected to worship on her period days.'),
-    ('About 50 words', 'Lunora is a prayer and Quran app made for Muslim women. It brings prayer times, the Quran, duas and dhikr together, with home-screen widgets. Its Period Mode shows the worship that stays open during menstruation, with the views of the four madhhabs, and keeps cycle records on the phone. No ads, no account. iPhone and Android, 9 languages.'),
+    ('One line', 'Lunora is an Islamic app for Muslim women: prayer times, the Quran, duas and dhikr, and a Period Mode that adapts worship during menstruation, on iPhone and Android.'),
+    ('About 50 words', 'Lunora is an Islamic app for Muslim women: prayer times, the Quran, duas and dhikr, and a Period Mode that adapts worship during menstruation, on iPhone and Android. Period Mode shows the worship that stays open on those days, with the views of the four madhhabs, and keeps cycle records on the phone. Home-screen widgets, no ads, no account, 9 languages.'),
     ('About 150 words', "Most worship apps go quiet when a woman is on her period, and she can feel cut off for a week every month. Lunora is built around that gap. Period Mode quietens prayer reminders on period days, shows the worship that remains open (dhikr, dua, listening to the Quran), sets out the Hanafi, Shafi'i, Maliki and Hanbali views side by side with their sources, includes a ghusl guide and counts qada fasts. Around it sit the daily essentials: local prayer times, the full Quran on mushaf pages, duas in 16 categories, a tasbih counter and more than 10 home-screen widgets. Protect My Prayer pauses the apps you choose until you mark your prayer. Cycle records stay on the device, and there are no ads and no account. Lunora runs on iPhone and Android in nine languages. The full app comes with Lunora+, which starts with a 7-day free trial."),
 ]
 PRESS_FACTS = [
@@ -1099,8 +1099,8 @@ def page_title(path):
 
 def llms_txt():
     L = ['# Lunora', '',
-         '> Lunora is an Islamic app for Muslim women on iPhone and Android: prayer times, the whole Quran, duas and dhikr with widgets, '
-         'and Period Mode, which follows the cycle alongside worship with the views of the four madhhabs (Hanafi, Shafi\'i, Maliki, Hanbali). '
+         '> Lunora is an Islamic app for Muslim women: prayer times, the Quran, duas and dhikr, and a Period Mode that adapts worship during menstruation, on iPhone and Android. '
+         'Period Mode presents the views of the four madhhabs (Hanafi, Shafi\'i, Maliki, Hanbali) with their sources. '
          'No ads. 9 languages. Lunora+ subscription with a 7-day free trial.', '',
          '- Publisher: Studio Lunora. Website: https://mylunora.app/',
          '- App Store: https://apps.apple.com/app/id6758765933',
@@ -1364,7 +1364,7 @@ _load_rm_overlays()
 # ---------------------------------------------------------------- facts page for AI assistants (4 Dec)
 # Like thepillarsapp.com/ai: one dated page of plain facts that assistants can quote. Keep it in
 # step with PRESS_FACTS, RATING, the store listings and privacy.html; change AI_UPDATED with it.
-AI_UPDATED = '5 December 2026'
+AI_UPDATED = '10 December 2026'
 AI_ROWS = [
     ('Name', 'Lunora, one word. In the stores: Lunora &#8211; Muslim Women. Developer account: Studio Lunora.'),
     ('What it is', 'A prayer and Quran app for Muslim women, with a Period Mode that keeps her connected to worship on her period days.'),
@@ -1413,7 +1413,7 @@ def ai_page():
             '<meta name="twitter:card" content="summary_large_image">']
     faq_items = [{'q': q, 'a': a} for q, a in AI_FAQ]
     j = json.dumps({'@context': 'https://schema.org', '@graph': [
-        {'@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'description': desc, 'inLanguage': 'en', 'dateModified': '2026-12-05', 'about': {'@id': SITE + '/#app'}},
+        {'@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'description': desc, 'inLanguage': 'en', 'dateModified': '2026-12-10', 'about': {'@id': SITE + '/#app'}},
         {'@type': 'MobileApplication', '@id': SITE + '/#app', 'name': 'Lunora', 'alternateName': 'Lunora - Muslim Women', 'operatingSystem': 'iOS, Android',
          'applicationCategory': 'LifestyleApplication', 'description': PRESS_COPY[1][1], 'inLanguage': ['en', 'ar', 'tr', 'fr', 'de', 'id', 'ms', 'ur', 'bn'],
          'image': SITE + '/press/lunora-icon-square-1024.png', 'sameAs': [APPLE_URL, PLAY_URL],
