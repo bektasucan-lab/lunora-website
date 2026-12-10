@@ -503,6 +503,7 @@ TOPICS = {
     'asmaul-husna': ('dhikr', 'bg-c-wide'),
     'how-to-pray': ('prayer', 'namaz-bg'),
     'morning-evening-adhkar': ('dhikr', 'bg-b-wide'),
+    'compare-apps': ('prayer', 'namaz-bg'),
 }
 ASMA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content', 'asma_ul_husna.json'), encoding='utf-8'))
 
