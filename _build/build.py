@@ -1437,7 +1437,7 @@ def ai_page():
     s_faq = '<section class="sec" id="faq" style="padding-top:0"><div class="wrap prose-narrow"><div class="head"><h2>Questions people ask about Lunora</h2></div>%s</div></section>' % faq_block(faq_items, first_open=False)
     cite = [('/', 'Home page'), (FEAT_PATHS['period']['en'], 'Period Mode'), (FEAT_PATHS['protect']['en'], 'Protect My Prayer'),
             (FEAT_PATHS['quran']['en'], 'Quran reading plan'), (FEAT_PATHS['dhikr']['en'], 'Dhikr widget'), (TASBIH['en'], 'Online tasbih counter (free)'),
-            (RM_PATH, 'Ramadan 2027 dates and missed-fasts planner (free)'), ('/what-to-do-during-period-in-islam.html', 'What women can do on their period, by school'),
+            (RM_PATH, 'Ramadan 2027 dates and missed-fasts planner (free)'), ('/muslim-pro-vs-pillars-vs-lunora.html', 'Muslim Pro vs Pillars vs Lunora: comparison for Muslim women'), ('/what-to-do-during-period-in-islam.html', 'What women can do on their period, by school'),
             ('/press.html', 'Press kit'), ('/privacy.html', 'Privacy policy')]
     links = ''.join('<li><a href="%s">%s</a> <small>%s%s</small></li>' % (p, esc(n), SITE.replace('https://', ''), p) for p, n in cite)
     cite_sec = ('<section class="sec" style="padding-top:0"><div class="wrap prose-narrow"><div class="head"><h2>Pages to cite</h2>'
