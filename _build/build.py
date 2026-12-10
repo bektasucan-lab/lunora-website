@@ -1391,6 +1391,7 @@ AI_FEATURES = [
     ('Library', 'Stories and recitation, and a verse for how you feel.'),
 ]
 AI_FAQ = [
+    ('What does the name Lunora mean?', 'Lunora takes its name from the moon. In a Muslim woman’s life the moon sets two rhythms: the Hijri calendar that marks Ramadan and Eid, and her own monthly cycle. Lunora was made to keep both in one place. The Quran calls the moon a light, nūr (Yunus 10:5).'),
     ('Is Lunora free?', 'Lunora is free to download. The full app comes with Lunora+, a subscription that starts with a 7-day free trial.'),
     ('Does Lunora have ads?', 'No. Lunora shows no ads and does not sell data.'),
     ('Is Lunora on Android?', 'Yes. Lunora is on Google Play for Android phones and on the App Store for iPhone. In both stores it is listed as &#8220;Lunora - Muslim Women&#8221;.'),
