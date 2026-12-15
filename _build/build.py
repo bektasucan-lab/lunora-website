@@ -1226,6 +1226,7 @@ RM = {'en': dict(
     ld_name='Ramadan 2027: dates, calendar and a plan for missed fasts', planner='Qada fast planner',
     planner_desc='Spreads the Ramadan fasts you owe across the days before Ramadan 2027, skips expected period days, and exports the dates to your calendar.')}
 RM_KEYS_ICONS = ['moon-stars', 'timer', 'sparkle', 'star-fill', 'check-circle', 'heart']
+SUN_ICONS = ['timer', 'moon-stars', 'moon-stars-fill', 'sparkle', 'heart', 'star-fill', 'check-circle']
 
 RM_JS = r"""<script>
 (function(){
@@ -1295,7 +1296,7 @@ def ramadan_page(l):
     faq_items = [{'q': q, 'a': _rm_fill(l, a)} for q, a in t['faq']]
     page_ld = json.dumps({'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', '@id': canon, 'url': canon, 'name': H.unescape(t['ld_name']), 'description': H.unescape(t['desc']),
-         'inLanguage': l, 'dateModified': '2026-12-04', 'publisher': {'@type': 'Organization', 'name': 'Studio Lunora', 'url': SITE + '/'}},
+         'inLanguage': l, 'dateModified': t.get('modified', '2026-12-04'), 'publisher': {'@type': 'Organization', 'name': 'Studio Lunora', 'url': SITE + '/'}},
         {'@type': 'WebApplication', 'name': H.unescape(t['planner']), 'url': canon + '#planner', 'applicationCategory': 'LifestyleApplication', 'operatingSystem': 'Any', 'inLanguage': l,
          'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'description': H.unescape(t['planner_desc'])},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': u['home'], 'item': SITE + HOME[l]},
@@ -1341,11 +1342,18 @@ def ramadan_page(l):
     s_plan = ('<section class="sec rm-plan" id="planner"><div class="wrap"><div class="head"><h2>%s</h2><p>%s</p></div>%s</div></section>') % (t['plan_h'], t['plan_p'], tool)
     prose = ('<section class="sec" style="padding-top:0"><div class="wrap prose-narrow"><div class="head"><h2>%s</h2></div>%s'
              '<div class="disclaim">%s<span>%s</span></div></div></section>') % (t['prose_h'], ''.join('<p class="tc-src">%s</p>' % _rm_fill(l, p) for p in t['prose']), ic('info'), t['disclaim'])
+    # Sunnah fasts of 2027 (15 Dec): only languages whose overlay has "sun_h" (ms, id). GSC showed
+    # "puasa sunat 2027", "puasa rejab 2027", "jadual puasa sunat 2027" landing here with nothing to answer them.
+    s_sun = ''
+    if t.get('sun_h'):
+        sfacts = ''.join('<div class="fact">%s<p class="rm-date">%s</p><h3>%s</h3><p>%s</p></div>' % (ic(SUN_ICONS[k % len(SUN_ICONS)]), d, h, p) for k, (d, h, p) in enumerate(t['sun']))
+        s_sun = ('<section class="sec rm-keys" id="%s" style="padding-top:0"><div class="wrap"><div class="head"><h2>%s</h2><p>%s</p></div>'
+                 '<div class="facts">%s</div><div class="disclaim">%s<span>%s</span></div></div></section>') % (t['sun_id'], t['sun_h'], t['sun_p'], sfacts, ic('info'), t['sun_note'])
     s_faq = '<section class="sec" id="faq" style="padding-top:0"><div class="wrap"><div class="head"><h2>%s</h2></div>%s</div></section>' % (t['faq_h'], faq_block(faq_items))
     s_dl = ('<section class="sec" id="download" style="padding-top:0"><div class="wrap"><div class="cta"><h2>%s</h2><p>%s</p>%s'
             '<a class="link-more" href="%s" style="color:#fff;border-color:rgba(255,255,255,.6);margin-top:18px">%s %s</a></div></div></section>') % (
         t['cta_h'], t['cta_p'], store_btns(l, apple[1], play[1], light=True), FEAT_PATHS['period'].get(l, FEAT_PATHS['period']['en']), t['cta_link'], ic('arrow-right-bold'))
-    body = hero + s_keys + s_cal + s_plan + prose + s_faq + s_dl + RM_JS
+    body = hero + s_keys + s_cal + s_plan + prose + s_sun + s_faq + s_dl + RM_JS
     hh = head(l, t['title'], tags, [page_ld, faq_jsonld(faq_items)])
     return write(path, page(l, hh, body, '', RM_PATHS))
 

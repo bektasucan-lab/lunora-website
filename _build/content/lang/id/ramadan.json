@@ -5,8 +5,8 @@
   "intl": "id-ID",
   "crumb": "Puasa Ramadhan 2027",
   "title": "Puasa Ramadhan 2027 Tanggal Berapa? Jadwal & Kalender | Lunora",
-  "desc": "Puasa Ramadhan 2027 diperkirakan mulai Senin 8 Februari, Idulfitri 9 Maret. Jadwal penting, kalender lengkap, dan perencana untuk mengqadha puasa yang terlewat.",
-  "pill": "Diperbarui 4 Desember 2026",
+  "desc": "Puasa Ramadhan 2027 diperkirakan mulai Senin 8 Februari, Idulfitri 9 Maret. Jadwal penting, kalender, jadwal puasa sunnah 2027, dan perencana qadha puasa.",
+  "pill": "Diperbarui 15 Desember 2026",
   "h1": "Puasa Ramadhan 2027: jadwal, kalender, dan rencana qadha puasa",
   "lead": "Puasa Ramadhan 2027 (1 Ramadhan 1448 H) diperkirakan jatuh pada Senin 8 Februari 2027, dengan tarawih pertama pada Minggu malam, 7 Februari. Di bawah ini ada jadwal pentingnya, kalender lengkap, dan perencana yang menyebar utang puasamu ke minggu-minggu sebelum Ramadhan tiba.",
   "jump": "Rencanakan qadha puasaku",
@@ -142,6 +142,47 @@
    "Di hari-hari haid, banyak amalan Ramadhan tetap bisa dilakukan: dzikir, doa, sedekah, mendengarkan Al-Qur&#8217;an, dan membantu orang lain berbuka. Boleh tidaknya membaca Al-Qur&#8217;an dari hafalan atau dari layar berbeda antarmazhab. <a href=\"{period_guide}\">Apa yang boleh kamu lakukan saat haid, mazhab demi mazhab</a>."
   ],
   "disclaim": "Halaman ini memaparkan pandangan ulama yang umum beserta sumbernya. Ini bukan fatwa; untuk keadaanmu sendiri, tanyakan kepada ulama atau ustazah yang kamu percaya.",
+  "sun_id": "puasa-sunnah-2027",
+  "sun_h": "Jadwal puasa sunnah 2027: Rajab, Syakban, Syawal, Arafah, dan Asyura",
+  "sun_p": "Tanggal di bawah mengikuti kalender Umm al-Qura. Di Indonesia, awal bulan Hijriah ditetapkan Kementerian Agama dan ormas Islam, dan bisa berbeda sehari, jadi cek kalender yang kamu ikuti.",
+  "sun": [
+   [
+    "Setiap Senin dan Kamis",
+    "Puasa Senin Kamis",
+    "Nabi ﷺ bersabda amal-amal diperlihatkan pada hari Senin dan Kamis, dan beliau suka amalnya diperlihatkan saat beliau berpuasa (HR. Tirmidzi no. 747)."
+   ],
+   [
+    "Kamis 10 Des 2026 sampai Jumat 8 Jan 2027",
+    "Bulan Rajab 1448",
+    "Rajab termasuk empat bulan haram (QS. At-Taubah: 36). Ulama berbeda pendapat tentang keutamaan khusus puasa Rajab; puasa sunnah yang biasa, seperti Senin Kamis dan ayyamul bidh, tetap bisa dilakukan."
+   ],
+   [
+    "Sabtu 9 Jan sampai Minggu 7 Feb 2027",
+    "Bulan Syakban 1448",
+    "Aisyah berkata Nabi ﷺ tidak berpuasa lebih banyak di bulan mana pun selain Ramadhan daripada di bulan Syakban (HR. Bukhari no. 1969). Dalam mazhab Syafi&#8217;i, puasa sunnah setelah pertengahan Syakban (mulai Minggu 24 Jan) tidak dibolehkan kecuali bagi yang sudah terbiasa atau menyambungnya dari paruh pertama; puasa qadha tetap boleh sampai sebelum Ramadhan (HR. Abu Dawud no. 2337)."
+   ],
+   [
+    "Tanggal 13, 14, dan 15 setiap bulan Hijriah",
+    "Ayyamul bidh",
+    "Rajab: 22&#8211;24 Des 2026. Syakban: 21&#8211;23 Jan. Syawal: 21&#8211;23 Mar. Zulkaidah: 20&#8211;22 Apr. Muharam 1449: 18&#8211;20 Jun. Abu Dzar diperintahkan berpuasa tiga hari ini setiap bulan (HR. Tirmidzi no. 761). Di bulan Zulhijah, tanggal 13 adalah hari tasyrik dan tidak boleh berpuasa (HR. Muslim no. 1141)."
+   ],
+   [
+    "Rabu 10 Mar sampai Rabu 7 Apr 2027",
+    "Puasa enam hari Syawal",
+    "Siapa yang berpuasa Ramadhan lalu mengikutinya dengan enam hari di bulan Syawal, seperti berpuasa setahun penuh (HR. Muslim no. 1164). Boleh berturut-turut atau terpisah. Jika Idulfitri jatuh pada 10 Maret, mulai 11 Maret."
+   ],
+   [
+    "Sabtu 15 Mei 2027",
+    "Puasa Arafah (9 Zulhijah)",
+    "Puasa Arafah menghapus dosa setahun sebelum dan setahun sesudahnya (HR. Muslim no. 1162). Disunnahkan bagi yang tidak sedang berhaji."
+   ],
+   [
+    "Senin 14 dan Selasa 15 Jun 2027",
+    "Tasua dan Asyura (9 dan 10 Muharam 1449)",
+    "Puasa Asyura menghapus dosa setahun sebelumnya (HR. Muslim no. 1162). Nabi ﷺ juga berniat berpuasa pada 9 Muharam (HR. Muslim no. 1134)."
+   ]
+  ],
+  "sun_note": "Jika kamu masih punya utang puasa Ramadhan, ulama berbeda pendapat apakah puasa sunnah boleh didahulukan; banyak yang menyarankan qadha diselesaikan lebih dulu. Puasa sunnah yang terlewat karena haid tidak perlu diganti.",
   "faq_h": "Pertanyaan",
   "faq": [
    [
@@ -151,6 +192,10 @@
    [
     "Kapan Idulfitri 2027?",
     "Idulfitri diperkirakan jatuh pada Selasa 9 Maret 2027. Jika Ramadhan genap 30 hari, Idulfitri jatuh pada Rabu 10 Maret."
+   ],
+   [
+    "Kapan bulan Rajab dan Syakban 2027?",
+    "Menurut kalender Umm al-Qura, Rajab 1448 berlangsung dari Kamis 10 Desember 2026 sampai Jumat 8 Januari 2027, dan Syakban dari Sabtu 9 Januari sampai Minggu 7 Februari 2027. Kalender resmi di Indonesia bisa berbeda sehari. Jadwal puasa sunnah 2027 lainnya ada di bagian Jadwal puasa sunnah 2027 di halaman ini."
    ],
    [
     "Berapa hari lagi menuju Ramadhan 2027?",
@@ -186,6 +231,7 @@
   "foot": "Puasa Ramadhan 2027",
   "ld_name": "Puasa Ramadhan 2027: jadwal, kalender, dan rencana qadha puasa",
   "planner": "Perencana qadha puasa",
-  "planner_desc": "Menyebar puasa Ramadhan yang kamu utang ke hari-hari sebelum Ramadhan 2027, melewati perkiraan hari haid, dan mengekspor tanggalnya ke kalendermu."
+  "planner_desc": "Menyebar puasa Ramadhan yang kamu utang ke hari-hari sebelum Ramadhan 2027, melewati perkiraan hari haid, dan mengekspor tanggalnya ke kalendermu.",
+  "modified": "2026-12-15"
  }
 }

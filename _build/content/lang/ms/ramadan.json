@@ -5,8 +5,8 @@
   "intl": "ms-MY",
   "crumb": "Puasa Ramadan 2027",
   "title": "Puasa 2027 Bulan Berapa? Tarikh Ramadan & Qada | Lunora",
-  "desc": "Puasa 2027 dijangka bermula Isnin 8 Februari 2027 dan Aidilfitri pada 9 Mac. Tarikh penting, kalendar penuh, perancang qada puasa dan lafaz niat qada.",
-  "pill": "Dikemas kini 4 Disember 2026",
+  "desc": "Puasa 2027 dijangka bermula Isnin 8 Februari 2027, Aidilfitri 9 Mac. Tarikh penting, kalendar, puasa sunat 2027 dan perancang qada puasa.",
+  "pill": "Dikemas kini 15 Disember 2026",
   "h1": "Puasa 2027: tarikh Ramadan, kalendar dan perancang qada puasa",
   "lead": "Puasa 2027 dijangka bermula pada Isnin 8 Februari 2027 (1 Ramadan 1448H), dengan solat Tarawih pertama pada Ahad 7 Februari selepas Isyak. Di bawah ini ada tarikh penting Ramadan 2027, kalendar penuh dan perancang yang menyusun puasa qada anda sepanjang minggu-minggu sebelum Ramadan tiba.",
   "jump": "Rancang puasa qada saya",
@@ -142,6 +142,47 @@
    "Sepanjang Ramadan, hari haid tidak menutup pintu ibadah: zikir, doa, sedekah, mendengar Al-Quran dan membantu orang berbuka puasa tetap terbuka. Hukum wanita haid membaca Al-Quran dari hafalan atau dari skrin berbeza antara mazhab. <a href=\"{period_guide}\">Apa yang boleh anda lakukan semasa haid, mengikut mazhab</a>."
   ],
   "disclaim": "Halaman ini menerangkan pandangan ulama yang lazim beserta sumbernya. Ia bukan fatwa; untuk keadaan anda sendiri, tanyalah ustazah atau ustaz yang anda percayai.",
+  "sun_id": "puasa-sunat-2027",
+  "sun_h": "Puasa sunat 2027: Rejab, Syaaban, Syawal, Arafah dan Asyura",
+  "sun_p": "Tarikh di bawah mengikut takwim Umm al-Qura. Di Malaysia, awal bulan Hijrah mengikut takwim rasmi dan boleh berbeza sehari, jadi semaklah takwim JAKIM atau negeri anda.",
+  "sun": [
+   [
+    "Setiap Isnin dan Khamis",
+    "Puasa Isnin dan Khamis",
+    "Nabi ﷺ bersabda amalan dibentangkan pada hari Isnin dan Khamis, dan baginda suka amalannya dibentangkan ketika baginda berpuasa (Jami&#8217; at-Tirmidzi 747)."
+   ],
+   [
+    "Khamis 10 Dis 2026 hingga Jumaat 8 Jan 2027",
+    "Bulan Rejab 1448",
+    "Rejab ialah salah satu bulan haram (At-Taubah 9:36). Ulama berbeza pendapat tentang kelebihan khusus berpuasa pada bulan Rejab; puasa sunat biasa seperti Isnin, Khamis dan ayyamul bidh tetap boleh dilakukan."
+   ],
+   [
+    "Sabtu 9 Jan hingga Ahad 7 Feb 2027",
+    "Bulan Syaaban 1448",
+    "Aisyah berkata Nabi ﷺ tidak berpuasa lebih banyak dalam mana-mana bulan selain Ramadan berbanding Syaaban (Sahih al-Bukhari 1969). Dalam mazhab Syafie, puasa sunat selepas pertengahan Syaaban (mulai Ahad 24 Jan) tidak dibenarkan kecuali bagi yang biasa berpuasa atau menyambungnya dari separuh pertama; puasa qada tetap boleh hingga sebelum Ramadan (Sunan Abu Daud 2337)."
+   ],
+   [
+    "13, 14 dan 15 setiap bulan Hijrah",
+    "Ayyamul bidh",
+    "Rejab: 22&#8211;24 Dis 2026. Syaaban: 21&#8211;23 Jan. Syawal: 21&#8211;23 Mac. Zulkaedah: 20&#8211;22 Apr. Muharram 1449: 18&#8211;20 Jun. Abu Zar diajar berpuasa pada tiga hari ini setiap bulan (Jami&#8217; at-Tirmidzi 761). Pada bulan Zulhijjah, 13 Zulhijjah ialah hari tasyrik dan tidak boleh berpuasa (Sahih Muslim 1141)."
+   ],
+   [
+    "Rabu 10 Mac hingga Rabu 7 Apr 2027",
+    "Enam hari Syawal",
+    "Sesiapa berpuasa Ramadan kemudian mengikutinya dengan enam hari Syawal, seperti berpuasa sepanjang tahun (Sahih Muslim 1164). Boleh berturut-turut atau berselang. Jika Aidilfitri jatuh pada 10 Mac, mulakan pada 11 Mac."
+   ],
+   [
+    "Sabtu 15 Mei 2027",
+    "Hari Arafah (9 Zulhijjah)",
+    "Puasa hari Arafah menghapuskan dosa setahun sebelum dan setahun selepasnya (Sahih Muslim 1162). Disunatkan bagi yang tidak mengerjakan haji."
+   ],
+   [
+    "Isnin 14 dan Selasa 15 Jun 2027",
+    "Tasua dan Asyura (9 dan 10 Muharram 1449)",
+    "Puasa Asyura menghapuskan dosa setahun sebelumnya (Sahih Muslim 1162). Nabi ﷺ juga berazam berpuasa pada 9 Muharram (Sahih Muslim 1134)."
+   ]
+  ],
+  "sun_note": "Jika anda masih ada puasa Ramadan untuk diqada, ulama berbeza pendapat sama ada puasa sunat boleh didahulukan; ramai menasihatkan qada diselesaikan dahulu. Puasa sunat yang tertinggal kerana haid tidak perlu diganti.",
   "faq_h": "Soalan lazim",
   "faq": [
    [
@@ -151,6 +192,10 @@
    [
     "Bilakah Aidilfitri 2027?",
     "Aidilfitri dijangka pada Selasa 9 Mac 2027. Jika Ramadan genap 30 hari, Aidilfitri jatuh pada Rabu 10 Mac."
+   ],
+   [
+    "Bilakah bulan Rejab dan Syaaban 2027?",
+    "Mengikut takwim Umm al-Qura, Rejab 1448 bermula Khamis 10 Disember 2026 hingga Jumaat 8 Januari 2027, dan Syaaban dari Sabtu 9 Januari hingga Ahad 7 Februari 2027. Takwim rasmi Malaysia boleh berbeza sehari. Tarikh puasa sunat 2027 yang lain ada dalam bahagian Puasa sunat 2027 di halaman ini."
    ],
    [
     "Berapa hari lagi sebelum Ramadan 2027?",
@@ -186,6 +231,7 @@
   "foot": "Puasa Ramadan 2027",
   "ld_name": "Puasa 2027: tarikh Ramadan, kalendar dan perancang qada puasa",
   "planner": "Perancang puasa qada",
-  "planner_desc": "Menyusun puasa Ramadan yang perlu diqada sepanjang hari sebelum Ramadan 2027, melangkau hari haid yang dijangka dan mengeksport tarikh ke kalendar anda."
+  "planner_desc": "Menyusun puasa Ramadan yang perlu diqada sepanjang hari sebelum Ramadan 2027, melangkau hari haid yang dijangka dan mengeksport tarikh ke kalendar anda.",
+  "modified": "2026-12-15"
  }
 }
